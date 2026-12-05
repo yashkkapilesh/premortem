@@ -27,6 +27,7 @@ from .words import (
     stamp,
     tally,
 )
+from .presentation import enhance_report
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
 REPO = "github.com/yashkkapilesh/premortem"
@@ -562,6 +563,7 @@ fix first with a high objection or odds under 90%, otherwise it backs the bet.</
 </div>"""
 
 
+@enhance_report
 def render_html(report: Report) -> str:
     v = report.verdict
     title = finding(report)
