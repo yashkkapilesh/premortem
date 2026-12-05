@@ -1,0 +1,17 @@
+{
+  "id": "premortem",
+  "title": "Premortem",
+  "category": "prioritization-strategy",
+  "summary": "Pressure-test the product bet before committing.",
+  "useCase": "Run a proposal through deterministic probes from five review perspectives: finance, engineering, support, competition and a sceptical customer.",
+  "output": "A proceed/mitigate/kill memo, heuristic survival assessment, ranked risks, mitigations, HTML/JSON/Markdown report and SVG card.",
+  "platform": "Python CLI",
+  "type": "tool",
+  "rank": -65,
+  "helpers": [],
+  "image": "assets/tools/premortem-900.webp",
+  "imageAlt": "Conceptual editorial cover for Premortem.",
+  "repository": "https://github.com/yashkkapilesh/premortem",
+  "download": "downloads/tools/premortem-source.zip",
+  "page": "resources/premortem.html"
+}

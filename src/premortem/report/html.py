@@ -14,6 +14,7 @@ from ..badge import badge_markdown, badge_url
 from ..models import CRITICAL, HIGH, LEVELS, VOTE_WORDS, Report
 from .common import INK, MANILA, MANILA_DEEP, MONO, PAPER, SANS, e, font_face_css
 from .dossier import stamp_svg, vote_mark
+from .presentation import enhance_report
 from .words import (
     causes,
     context,
@@ -562,6 +563,7 @@ fix first with a high objection or odds under 90%, otherwise it backs the bet.</
 </div>"""
 
 
+@enhance_report
 def render_html(report: Report) -> str:
     v = report.verdict
     title = finding(report)
