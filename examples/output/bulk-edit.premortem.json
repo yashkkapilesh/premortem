@@ -1,0 +1,129 @@
+{
+  "tool": "premortem",
+  "version": "0.1.0",
+  "document": {
+    "path": "bulk-edit.md",
+    "title": "Proposal: Bulk edit for tasks",
+    "file_number": "3385 CFC6"
+  },
+  "finding": "All five seats back this bet",
+  "context": "Survival odds 96%. The biggest remaining risk: no escalation path, raised by the support lead (line 46).",
+  "verdict": {
+    "code": "proceed",
+    "label": "Proceed",
+    "stamp": "PROCEED",
+    "survival": 95.5,
+    "reasons": [
+      "No seat votes to kill and survival odds are 95.5%, at or above 70%."
+    ],
+    "fixes_to_proceed": 0
+  },
+  "cause_of_failure": "O1",
+  "counts": {
+    "objections": 1,
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "unsupported_claims": 0,
+    "probes_checked": 40
+  },
+  "seats": [
+    {
+      "persona": "cfo",
+      "name": "CFO",
+      "vote": "proceed",
+      "vote_words": "back it",
+      "survival": 100.0,
+      "worst_risk": 0,
+      "objections": [],
+      "argument": "None of my probes fired. I can back this as written."
+    },
+    {
+      "persona": "staff-engineer",
+      "name": "Staff engineer",
+      "vote": "proceed",
+      "vote_words": "back it",
+      "survival": 100.0,
+      "worst_risk": 0,
+      "objections": [],
+      "argument": "None of my probes fired. I can back this as written."
+    },
+    {
+      "persona": "support-lead",
+      "name": "Support lead",
+      "vote": "proceed",
+      "vote_words": "back it",
+      "survival": 95.5,
+      "worst_risk": 9,
+      "objections": [
+        "O1"
+      ],
+      "argument": "I can back this. My main worry: When this breaks for a paying customer, what's the escalation path? There's no runbook and no on-call."
+    },
+    {
+      "persona": "competitor-pm",
+      "name": "Competitor PM",
+      "vote": "proceed",
+      "vote_words": "back it",
+      "survival": 100.0,
+      "worst_risk": 0,
+      "objections": [],
+      "argument": "None of my probes fired. I can back this as written."
+    },
+    {
+      "persona": "customer",
+      "name": "Sceptical customer",
+      "vote": "proceed",
+      "vote_words": "back it",
+      "survival": 100.0,
+      "worst_risk": 0,
+      "objections": [],
+      "argument": "None of my probes fired. I can back this as written."
+    }
+  ],
+  "objections": [
+    {
+      "id": "O1",
+      "persona": "support-lead",
+      "probe": "sup/no-runbook",
+      "title": "No escalation path",
+      "line": 46,
+      "quote": "Rollout",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "When this breaks for a paying customer, what's the escalation path? There's no runbook and no on-call.",
+      "mitigation": "Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage.",
+      "tags": [
+        "support"
+      ]
+    }
+  ],
+  "mitigations": [
+    {
+      "rank": 1,
+      "probe": "sup/no-runbook",
+      "persona": "support-lead",
+      "objections": [
+        "O1"
+      ],
+      "lines": [
+        46
+      ],
+      "title": "No escalation path",
+      "action": "Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage.",
+      "worst_risk": 9,
+      "survival_after": 100.0
+    }
+  ],
+  "settings": {
+    "kill_under": 35.0,
+    "proceed_at": 70.0,
+    "kill_votes": 3
+  },
+  "badge": "![premortem: proceed, 96% survival](https://img.shields.io/badge/premortem-proceed%2C%2096%25%20survival-brightgreen)"
+}

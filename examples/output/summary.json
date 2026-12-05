@@ -1,0 +1,25 @@
+{
+  "proposals": [
+    {
+      "proposal": "ai-standup-digest.md",
+      "name": "ai-standup-digest",
+      "verdict": "kill",
+      "survival": 11.3,
+      "objections": 35
+    },
+    {
+      "proposal": "offline-mode.md",
+      "name": "offline-mode",
+      "verdict": "mitigate",
+      "survival": 54.5,
+      "objections": 11
+    },
+    {
+      "proposal": "bulk-edit.md",
+      "name": "bulk-edit",
+      "verdict": "proceed",
+      "survival": 95.5,
+      "objections": 1
+    }
+  ]
+}

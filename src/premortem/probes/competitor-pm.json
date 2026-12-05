@@ -1,0 +1,147 @@
+{
+  "persona": "competitor-pm",
+  "probes": [
+    {
+      "id": "comp/no-competition",
+      "title": "Competition ignored",
+      "kind": "absent",
+      "patterns": [
+        "competit|alternatives?|\\bvs\\.?\\s|versus|compared (to|with)|incumbent|market leader|\\brivals?\\b",
+        "\\b(asana|trello|notion|jira|linear|monday\\.com|clickup|slack|microsoft|salesforce|hubspot|zendesk|intercom|figma|atlassian|basecamp|todoist|airtable|google (docs|calendar|workspace))\\b"
+      ],
+      "anchor": [
+        "market|competit|why|summary|opportunity"
+      ],
+      "severity": 4,
+      "likelihood": 3,
+      "tags": [
+        "market"
+      ],
+      "objection": "You wrote this as if you're the only one shipping. I'd ship the same thing within a quarter of your launch, and nothing here says why customers would stay with you.",
+      "mitigation": "Add a competition section: who already offers this, how they would respond, and what makes yours hard to copy.",
+      "persona": "competitor-pm"
+    },
+    {
+      "id": "comp/first-mover-claim",
+      "title": "First-mover claim",
+      "kind": "present",
+      "patterns": [
+        "\\b(no ?one else|nobody else|first to market|first mover|the only (product|tool|company|one|app)|no competitors?|unlike anyone|category[- ]defining|nothing like it|no one (does|offers|has))\\b"
+      ],
+      "unless": [
+        "\\d+\\s?(of|out of)\\s?\\d+|\\d+(\\.\\d+)?\\s?%|\\binterview|\\bsurvey|\\bn\\s?=|\\[\\d+\\]|\\[\\^|\\bsource|\\btickets?\\b|data (shows|says)|we (heard|observed|measured|saw)|according to|\\bresearch|\\bNPS\\b|\\bstudy\\b|analytics|\\bquote"
+      ],
+      "severity": 3,
+      "likelihood": 4,
+      "max_hits": 1,
+      "unsupported": true,
+      "tags": [
+        "market"
+      ],
+      "objection": "“{quote}” My team would love to prove that wrong. Being first is a head start of a few months, not a moat.",
+      "mitigation": "Back the claim with a dated competitor scan, or drop it and argue from what is hard to copy instead.",
+      "persona": "competitor-pm"
+    },
+    {
+      "id": "comp/no-moat",
+      "title": "Nothing hard to copy",
+      "kind": "absent",
+      "patterns": [
+        "\\bmoat|defensib|network effects?|proprietary|switching costs?|lock[- ]in|data advantage|hard to copy|unique data|distribution|integrations? (ecosystem|partners)|differentiat"
+      ],
+      "anchor": [
+        "market|competit|strategy|why"
+      ],
+      "severity": 3,
+      "likelihood": 3,
+      "tags": [
+        "market"
+      ],
+      "objection": "What stops me copying this? If it's a feature, I can clone it. If it's your data or your distribution, say so.",
+      "mitigation": "Name the advantage that compounds (data, distribution, integrations or switching cost) and how this bet strengthens it.",
+      "persona": "competitor-pm"
+    },
+    {
+      "id": "comp/parity",
+      "title": "Parity play",
+      "kind": "present",
+      "patterns": [
+        "\\b(parity|catch up|catch-up|table stakes|they (already )?have (it|this)|(competitors?|rivals?) (already|now) (have|offer|ship)|match(ing)? (competitors?|the market))\\b"
+      ],
+      "unless_doc": [
+        "differentiat|better than|none of them"
+      ],
+      "severity": 2,
+      "likelihood": 4,
+      "max_hits": 1,
+      "tags": [
+        "market"
+      ],
+      "objection": "“{quote}” Parity gets you to second place. If you're catching up, what makes yours the better version rather than the later one?",
+      "mitigation": "Pick one dimension where yours will be clearly better than the competitor's version, and make that the launch story.",
+      "persona": "competitor-pm"
+    },
+    {
+      "id": "comp/price-war",
+      "title": "Business case can't survive a price cut",
+      "kind": "absent",
+      "when_doc": [
+        "pricing|\\bpriced? (at|per)\\b|[$€£]\\s?\\d+(\\.\\d+)?\\s?(per|a|/)\\s?(seat|user|month)|\\bpaid (plan|tier)|upgrade to|premium|add[- ]on|free tier|freemium|discount|\\bnew \\w+ tier|\\bcharge (for|customers)"
+      ],
+      "patterns": [
+        "price (response|war|match)|undercut|competitor pricing|competitors? charge|value metric|bundl"
+      ],
+      "anchor": [
+        "pricing|business|market|competit"
+      ],
+      "severity": 3,
+      "likelihood": 3,
+      "tags": [
+        "market",
+        "pricing"
+      ],
+      "objection": "Your price is a number I can beat on Monday. What happens to the business case if I bundle this for free?",
+      "mitigation": "Stress-test the business case against a competitor offering this for free, and say what still makes customers pay.",
+      "persona": "competitor-pm"
+    },
+    {
+      "id": "comp/no-why-now",
+      "title": "No reason it has to be now",
+      "kind": "absent",
+      "patterns": [
+        "why now|\\btiming\\b|\\bwindow\\b|market (shift|change|moment)|urgen|before (they|competitors)|this (quarter|year) because|cost of (waiting|delay)"
+      ],
+      "anchor": [
+        "why|summary|opportunity|background"
+      ],
+      "severity": 2,
+      "likelihood": 3,
+      "tags": [
+        "market"
+      ],
+      "objection": "Why now? If the window is real, say what closes it. If it isn't, this can wait for a better-evidenced quarter.",
+      "mitigation": "Add a “why now” paragraph: what changed in the market, and what it costs to wait two quarters.",
+      "persona": "competitor-pm"
+    },
+    {
+      "id": "comp/rented-ai",
+      "title": "AI anyone can rent",
+      "kind": "present",
+      "patterns": [
+        "\\b(AI|LLM|GPT|machine learning|generative|copilot|assistant|chatbot|large language model)\\b"
+      ],
+      "unless_doc": [
+        "differentiat|proprietary|our (own )?data|fine[- ]tun|\\bevals?\\b|evaluation set"
+      ],
+      "severity": 3,
+      "likelihood": 4,
+      "max_hits": 1,
+      "tags": [
+        "market"
+      ],
+      "objection": "“{quote}” Every competitor has an AI roadmap with the same models behind it. What do you have that they can't rent by the token?",
+      "mitigation": "Say what makes the AI version yours: proprietary data, workflow position or evaluation results that a rival using the same model can't match.",
+      "persona": "competitor-pm"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "persona": "customer",
+  "probes": [
+    {
+      "id": "cust/unvalidated-claim",
+      "title": "Customer claim with no evidence",
+      "kind": "present",
+      "patterns": [
+        "\\b(customers|users|people|teams|everyone|our clients|buyers|admins|managers|PMs|agencies|they)\\b(\\s+\\w+){0,2}\\s+(want|wants|need|needs|love|loves|hate|hates|are asking|keep asking|asked for|will (love|use|pay|adopt|switch|enjoy)|would (love|use|pay|switch)|struggle|are frustrated|expect|demand|prefer|can't live without|are desperate)\\b"
+      ],
+      "unless": [
+        "\\d+\\s?(of|out of)\\s?\\d+|\\d+(\\.\\d+)?\\s?%|\\binterview|\\bsurvey|\\bn\\s?=|\\[\\d+\\]|\\[\\^|\\bsource|\\btickets?\\b|data (shows|says)|we (heard|observed|measured|saw)|according to|\\bresearch|\\bNPS\\b|\\bstudy\\b|analytics|\\bquote",
+        "\\bwe (believe|assume|think|expect|hypothesi[sz]e)\\b|\\bhypothesis\\b|\\bassum"
+      ],
+      "severity": 4,
+      "likelihood": 4,
+      "max_hits": 4,
+      "unsupported": true,
+      "tags": [
+        "evidence"
+      ],
+      "objection": "“{quote}” Did you ask us, or is this what you hope we think? I see no interview count, survey or ticket data behind it.",
+      "mitigation": "Back each customer claim with evidence (number of interviews, a survey result, a ticket count) or rewrite it as a hypothesis to test.",
+      "persona": "customer"
+    },
+    {
+      "id": "cust/no-evidence",
+      "title": "No customer evidence at all",
+      "kind": "absent",
+      "patterns": [
+        "interview|survey|user research|usability|customer (calls?|feedback|quotes?)|\\btickets?\\b|\\bNPS\\b|data (shows|says)|analytics|we (heard|observed|measured|talked to|spoke)|\\bn\\s?=\\s?\\d|beta (users|customers)|\\bpilot\\b|prototype test|fake[- ]door"
+      ],
+      "anchor": [
+        "problem|why|background|context|evidence|research"
+      ],
+      "severity": 5,
+      "likelihood": 3,
+      "tags": [
+        "evidence"
+      ],
+      "objection": "There's no evidence in here that I have this problem. No interviews, no tickets, no usage data. You're asking me to change how I work on a hunch.",
+      "mitigation": "Talk to five to eight target customers before building, or run a fake-door test, and add what you learned with counts.",
+      "persona": "customer"
+    },
+    {
+      "id": "cust/no-problem",
+      "title": "Feature without a problem",
+      "kind": "absent",
+      "patterns": [
+        "\\bproblems?\\b|pain( points?)?|struggl|frustrat|today,? (users|customers|teams)|\\bcurrently\\b|jobs? to be done|\\bJTBD\\b|workaround"
+      ],
+      "severity": 4,
+      "likelihood": 3,
+      "tags": [
+        "evidence"
+      ],
+      "objection": "I read the whole thing and still don't know what problem of mine this solves. You describe the feature, not my day.",
+      "mitigation": "Open with the customer problem in their words: who has it, how often, and what they do today instead.",
+      "persona": "customer"
+    },
+    {
+      "id": "cust/switching-cost",
+      "title": "Asks customers to change habits",
+      "kind": "absent",
+      "when_doc": [
+        "migrat|\\bswitch (to|from)|\\breplaces?\\b|new (workflow|process|tool|inbox|home)|change how|re-?learn|redesign"
+      ],
+      "patterns": [
+        "onboarding|\\bimport (tool|wizard|flow)|migration (tool|guide|path)|tutorial|walkthrough|learning curve|adoption plan|change management|first[- ]run"
+      ],
+      "anchor": [
+        "solution|design|rollout|launch|experience"
+      ],
+      "severity": 3,
+      "likelihood": 4,
+      "tags": [
+        "adoption"
+      ],
+      "objection": "You're asking me to change how I work. What's in it for me in the first five minutes, and who helps me move my stuff?",
+      "mitigation": "Design the first-run experience: what the customer gets in five minutes, plus an import or migration path for existing work.",
+      "persona": "customer"
+    },
+    {
+      "id": "cust/assumed-willingness-to-pay",
+      "title": "Assumes customers will pay",
+      "kind": "absent",
+      "when_doc": [
+        "pricing|\\bpriced? (at|per)\\b|[$€£]\\s?\\d+(\\.\\d+)?\\s?(per|a|/)\\s?(seat|user|month)|\\bpaid (plan|tier)|upgrade to|premium|add[- ]on|free tier|freemium|discount|\\bnew \\w+ tier|\\bcharge (for|customers)"
+      ],
+      "patterns": [
+        "willingness to pay|price test|pricing (test|research|survey|page test)|van westendorp|would pay|paid pilot|letters? of intent|pre-?orders?"
+      ],
+      "anchor": [
+        "pricing|business|monetiz|revenue"
+      ],
+      "severity": 4,
+      "likelihood": 3,
+      "tags": [
+        "pricing",
+        "evidence"
+      ],
+      "objection": "You're assuming I'll pay for this. Did anyone actually say they would, with money rather than a nod?",
+      "mitigation": "Test willingness to pay before building: a pricing page test, a paid pilot or a few letters of intent.",
+      "persona": "customer"
+    },
+    {
+      "id": "cust/data-trust",
+      "title": "Reads my data without saying how",
+      "kind": "absent",
+      "when_doc": [
+        "\\bAI\\b|\\bLLM\\b|\\btrack(s|ing)? (users|you|them|behaviou?r)|\\bmonitor|\\brecord(s|ing)? (calls|meetings|audio|video|screens?|your|their)|transcri|\\blocation|read (your|their|all)|access to (your|their)|\\bscan|analy[sz]es? (your|their|every|all)|personal data|camera|microphone|\\bmessages\\b"
+      ],
+      "patterns": [
+        "privacy|consent|opt[- ]in|in control|transparen|delete (my|your|their) data|\\btrust\\b|on[- ]device|not (stored|used for training)|data retention"
+      ],
+      "anchor": [
+        "solution|design|data|how it works|approach"
+      ],
+      "severity": 4,
+      "likelihood": 3,
+      "tags": [
+        "trust"
+      ],
+      "objection": "You want to read my data. Who else sees it, is it used for training, and how do I switch it off? Until you answer that, I'm not turning it on.",
+      "mitigation": "Tell customers plainly what is collected, where it goes and how long it is kept, and give them an off switch and a delete button.",
+      "persona": "customer"
+    },
+    {
+      "id": "cust/marketing-adjectives",
+      "title": "Adjectives instead of outcomes",
+      "kind": "present",
+      "patterns": [
+        "\\b(game[- ]?changer|game[- ]changing|revolutionary|seamless(ly)?|magical|magic|delightful|best[- ]in[- ]class|world[- ]class|effortless(ly)?|10x better|intuitive|no[- ]brainer|everyone will)\\b"
+      ],
+      "unless": [
+        "\\d+\\s?(of|out of)\\s?\\d+|\\d+(\\.\\d+)?\\s?%|\\binterview|\\bsurvey|\\bn\\s?=|\\[\\d+\\]|\\[\\^|\\bsource|\\btickets?\\b|data (shows|says)|we (heard|observed|measured|saw)|according to|\\bresearch|\\bNPS\\b|\\bstudy\\b|analytics|\\bquote"
+      ],
+      "severity": 2,
+      "likelihood": 4,
+      "max_hits": 2,
+      "unsupported": true,
+      "tags": [
+        "evidence"
+      ],
+      "objection": "“{quote}” Every product says that. Show me one customer who'd say it unprompted.",
+      "mitigation": "Replace the adjective with an observable claim you can test (“set up in under two minutes in usability tests”).",
+      "persona": "customer"
+    },
+    {
+      "id": "cust/no-segment",
+      "title": "No target segment",
+      "kind": "absent",
+      "patterns": [
+        "\\bsegments?\\b|\\bpersonas?\\b|\\bICP\\b|ideal customer|target (users|customers|audience|market|segment)|\\bfor (small|mid-?size|large|enterprise|smb) |teams of \\d|who (it'?s|this is) for|power users|\\badmins\\b"
+      ],
+      "anchor": [
+        "problem|who|audience|users|summary"
+      ],
+      "severity": 3,
+      "likelihood": 3,
+      "tags": [
+        "evidence"
+      ],
+      "objection": "Who exactly is this for? “Users” is everyone, so it's no one. If I'm not in the target segment, tell me now.",
+      "mitigation": "Name the target segment and persona, and how many accounts fit it today.",
+      "persona": "customer"
+    }
+  ]
+}

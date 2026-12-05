@@ -1,0 +1,6 @@
+{
+  "name": "premortem",
+  "description": "A red-team panel for product bets. A CFO, a staff engineer, a support lead, a competitor PM and a sceptical customer attack your proposal with 40 deterministic probes; a judge stamps a kill memo: proceed, proceed with mitigations, or kill. Survival odds, ranked fixes, HTML report, share card. Local CLI + Agent Skill.",
+  "topics": ["product-management", "pre-mortem", "risk-assessment", "red-team", "decision-making", "product-strategy", "prd", "agent-skills", "claude-code", "cli", "python", "local-first"],
+  "homepage": ""
+}

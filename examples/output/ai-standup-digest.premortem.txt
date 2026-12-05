@@ -1,0 +1,263 @@
+premortem  ai-standup-digest.md                                   File E928 5D97
+
+4 of 5 seats would kill this bet
+Survival odds 11%. The most likely cause of failure: no rollback plan, raised by
+the staff engineer (line 35).
+
+  Verdict               KILL
+  Survival odds          11%
+  Objections              35   1 critical, 7 high, 26 medium, 1 low
+  Unsupported claims       4   redacted in the memo
+  Probes checked          40
+
+  Seat                Vote        Objections  Worst risk
+  CFO                 kill                 6          16
+  Staff engineer      kill                 7          25
+  Support lead        kill                 7          16
+  Competitor PM       fix first            6          12
+  Sceptical customer  kill                 9          16
+
+  Fix first                               Seat      Lines        Survival odds
+   1  Customer claim with no evidence     Customer  14              11% -> 13%
+   2  No rollback plan                    Engineer  35              13% -> 15%
+   3  Vague metric                        CFO       32,33           15% -> 17%
+   4  Everyone at once                    Support   24              17% -> 19%
+   5  No success metric with a number     CFO       30              19% -> 20%
+      28 more fixes below. With all 33, survival odds reach 100%.
+
+Objections, seat by seat
+
+CFO votes kill
+  L30   high      No success metric with a number (risk 16)
+                  There's no number that tells us in three months whether this
+                  worked. If we can't fail it, we can't kill it, and zombie
+                  projects are the expensive kind.
+                  fix  Add a success metric with a baseline, a target and a
+                       date, plus one guardrail metric that must not get worse.
+  L22   medium    Variable cost per user not modelled (risk 12)
+                  “We send the activity to a large language model API and ask it
+                  to write a short digest.” That's a cost that grows with every
+                  user. What does it cost per active account per month at
+                  today's volume, and at ten times that?
+                  fix  Model unit cost: vendor or infrastructure cost per active
+                       user per month, at today's volume and at 10x, against
+                       what that user pays.
+  L32   medium    Vague metric (risk 12)
+                  “Increase engagement with Taskline across all teams.” By how
+                  much? Without a baseline and a target, any result can be
+                  called a win, and nobody can ever call this a loss.
+                  fix  Rewrite it as a target: metric, baseline, target and date
+                       (“D30 retention from 22% to 25% by the end of Q2”).
+  L33   medium    Vague metric (risk 12)
+                  “Improve team satisfaction and drive retention.” By how much?
+                  Without a baseline and a target, any result can be called a
+                  win, and nobody can ever call this a loss.
+                  fix  Rewrite it as a target: metric, baseline, target and date
+                       (“D30 retention from 22% to 25% by the end of Q2”).
+  L1    medium    No opportunity cost (risk 9)
+                  What are we not doing to fund this? Every bet takes people off
+                  something else, and this proposal doesn't say what.
+                  fix  Name what gets deprioritised or delayed to staff this,
+                       and why this bet beats it.
+  L1    medium    Spend without a return (risk 9)
+                  You priced the spend but not the return. When does this pay
+                  for itself, and what happens to the plan if it takes twice as
+                  long?
+                  fix  Add a payback estimate: expected return per month against
+                       total cost, and the month it breaks even.
+
+Staff engineer votes kill
+  L35   critical  No rollback plan (risk 25)
+                  If this goes wrong on launch day, how do we turn it off? I see
+                  no flag, no staged rollout and no rollback plan. That's the
+                  difference between a bad hour and a bad quarter.
+                  fix  Ship behind a feature flag with a kill switch, roll out
+                       in stages (5%, 25%, 100%) and write the rollback steps
+                       down before launch.
+  L19   high      Customer data with no security review (risk 15)
+                  This handles customer data, and the proposal never mentions
+                  privacy or security. One leak or one bad press cycle costs
+                  more than the feature will ever earn.
+                  fix  Book a security and privacy review: what data is stored,
+                       where, for how long, who can see it and how consent
+                       works. Sign a DPA with any vendor that sees customer
+                       data.
+  L19   medium    No plan for load (risk 12)
+                  This touches every user, but nothing says what happens under
+                  load. What's the latency budget, and what breaks first at ten
+                  times today's traffic?
+                  fix  Set a latency and capacity budget, load-test at 10x
+                       current peak before launch, and add rate limits and
+                       alerts.
+  L27   medium    Effort described with adjectives (risk 12)
+                  “The summarisation itself is simple: it is just a prompt over
+                  the activity feed, so the core build should be quick.” Every
+                  incident review I've sat in started with the word “just”.
+                  Which part has been spiked, and by whom?
+                  fix  Replace effort adjectives with an estimate from the
+                       engineers who will build it, ideally after a one-week
+                       spike on the riskiest part.
+  L37   medium    Date with no buffer (risk 12)
+                  “Two engineers will build it in three weeks and we launch to
+                  all users by end of January.” Is that date an estimate from
+                  the team or a wish? There's no buffer, and the plan doesn't
+                  say what gets cut if we're late.
+                  fix  Give the date as a range from the team's estimate, name
+                       the buffer, and decide now which scope is cut first if it
+                       slips.
+  L38   medium    Uncontrolled dependency (risk 12)
+                  “The integration with the notifications platform team depends
+                  on their new scheduler, which is scheduled for December.”
+                  That's a dependency we don't control. What's the fallback when
+                  it's late, down or changes its terms?
+                  fix  List each external dependency with an owner, the date it
+                       is confirmed by, and a fallback if it slips or fails.
+  L35   medium    No test or QA plan (risk 9)
+                  How do we know it works before customers find out it doesn't?
+                  There's no test or QA plan, not even acceptance criteria.
+                  fix  Add acceptance criteria per user story and say how each
+                       will be tested (automated, staging, dogfooding) before
+                       rollout.
+
+Support lead votes kill
+  L24   high      Everyone at once (risk 16)
+                  “The digest is turned on by default for all workspaces so
+                  everyone sees the value.” Turning it on for everyone at once
+                  means every confused customer arrives on the same morning.
+                  We'll drown.
+                  fix  Launch opt-in or to a small cohort first, watch ticket
+                       volume for a week, and widen only when it is flat.
+  L35   high      No support load estimate (risk 16)
+                  Nobody asked support. How many new tickets does this create in
+                  week one, who answers them, and with what?
+                  fix  Estimate week-one ticket volume (a similar past launch is
+                       a fine baseline), staff for it, and agree an escalation
+                       path with the support lead.
+  L7    medium    More notifications, no off switch (risk 12)
+                  “Every morning, Taskline will send each team an AI-written
+                  digest of what changed yesterday: tasks completed, tasks that
+                  slipped, and who is blocked.” More notifications means more
+                  “how do I turn this off” tickets. Where's the off switch?
+                  fix  Ship a frequency cap, snooze and a one-click opt-out on
+                       day one, and track the opt-out rate as a guardrail.
+  L35   medium    No help docs or macros (risk 12)
+                  When a customer asks how this works, what do we link them to?
+                  No help article, no macros, no release note.
+                  fix  Write the help article, two or three support macros and
+                       the release note before launch, not after the first
+                       ticket.
+  L35   medium    No escalation path (risk 9)
+                  When this breaks for a paying customer, what's the escalation
+                  path? There's no runbook and no on-call.
+                  fix  Write a one-page runbook: symptoms, how to check, who to
+                       page, and the customer message for an outage.
+  L35   medium    Support hears about it on launch day (risk 9)
+                  This changes how customers work, and my team hears about it on
+                  launch day. Who trains support and CS, and when?
+                  fix  Run a support and CS briefing a week before launch with a
+                       demo, known issues and the escalation path.
+  L19   medium    No failure states described (risk 8)
+                  What does the customer see when it fails? No error states or
+                  edge cases are described, so support will be the first to
+                  discover them.
+                  fix  List the top failure modes and the message the customer
+                       sees for each, and give support the same list.
+
+Competitor PM votes fix first
+  L5    medium    Competition ignored (risk 12)
+                  You wrote this as if you're the only one shipping. I'd ship
+                  the same thing within a quarter of your launch, and nothing
+                  here says why customers would stay with you.
+                  fix  Add a competition section: who already offers this, how
+                       they would respond, and what makes yours hard to copy.
+  L7    medium    AI anyone can rent (risk 12)
+                  “Every morning, Taskline will send each team an AI-written
+                  digest of what changed yesterday: tasks completed, tasks that
+                  slipped, and who is blocked.” Every competitor has an AI
+                  roadmap with the same models behind it. What do you have that
+                  they can't rent by the token?
+                  fix  Say what makes the AI version yours: proprietary data,
+                       workflow position or evaluation results that a rival
+                       using the same model can't match.
+  L16   medium    First-mover claim (risk 12)
+                  “No one else offers an AI digest built into the task list, so
+                  we will be first to market.” My team would love to prove that
+                  wrong. Being first is a head start of a few months, not a
+                  moat.
+                  fix  Back the claim with a dated competitor scan, or drop it
+                       and argue from what is hard to copy instead.
+  L12   medium    Nothing hard to copy (risk 9)
+                  What stops me copying this? If it's a feature, I can clone it.
+                  If it's your data or your distribution, say so.
+                  fix  Name the advantage that compounds (data, distribution,
+                       integrations or switching cost) and how this bet
+                       strengthens it.
+  L41   medium    Business case can't survive a price cut (risk 9)
+                  Your price is a number I can beat on Monday. What happens to
+                  the business case if I bundle this for free?
+                  fix  Stress-test the business case against a competitor
+                       offering this for free, and say what still makes
+                       customers pay.
+  L5    low       No reason it has to be now (risk 6)
+                  Why now? If the window is real, say what closes it. If it
+                  isn't, this can wait for a better-evidenced quarter.
+                  fix  Add a “why now” paragraph: what changed in the market,
+                       and what it costs to wait two quarters.
+
+Sceptical customer votes kill
+  L14   high      Customer claim with no evidence (risk 16)
+                  “Managers hate running standups and teams want fewer
+                  meetings.” Did you ask us, or is this what you hope we think?
+                  I see no interview count, survey or ticket data behind it.
+                  fix  Back each customer claim with evidence (number of
+                       interviews, a survey result, a ticket count) or rewrite
+                       it as a hypothesis to test.
+  L14   high      Customer claim with no evidence (risk 16)
+                  “Remote teams are desperate for async rituals, and users will
+                  love getting their morning summary in one place.” Did you ask
+                  us, or is this what you hope we think? I see no interview
+                  count, survey or ticket data behind it.
+                  fix  Back each customer claim with evidence (number of
+                       interviews, a survey result, a ticket count) or rewrite
+                       it as a hypothesis to test.
+  L12   high      No customer evidence at all (risk 15)
+                  There's no evidence in here that I have this problem. No
+                  interviews, no tickets, no usage data. You're asking me to
+                  change how I work on a hunch.
+                  fix  Talk to five to eight target customers before building,
+                       or run a fake-door test, and add what you learned with
+                       counts.
+  L1    medium    Feature without a problem (risk 12)
+                  I read the whole thing and still don't know what problem of
+                  mine this solves. You describe the feature, not my day.
+                  fix  Open with the customer problem in their words: who has
+                       it, how often, and what they do today instead.
+  L19   medium    Reads my data without saying how (risk 12)
+                  You want to read my data. Who else sees it, is it used for
+                  training, and how do I switch it off? Until you answer that,
+                  I'm not turning it on.
+                  fix  Tell customers plainly what is collected, where it goes
+                       and how long it is kept, and give them an off switch and
+                       a delete button.
+  L19   medium    Asks customers to change habits (risk 12)
+                  You're asking me to change how I work. What's in it for me in
+                  the first five minutes, and who helps me move my stuff?
+                  fix  Design the first-run experience: what the customer gets
+                       in five minutes, plus an import or migration path for
+                       existing work.
+  L41   medium    Assumes customers will pay (risk 12)
+                  You're assuming I'll pay for this. Did anyone actually say
+                  they would, with money rather than a nod?
+                  fix  Test willingness to pay before building: a pricing page
+                       test, a paid pilot or a few letters of intent.
+  L5    medium    No target segment (risk 9)
+                  Who exactly is this for? “Users” is everyone, so it's no one.
+                  If I'm not in the target segment, tell me now.
+                  fix  Name the target segment and persona, and how many
+                       accounts fit it today.
+  L9    medium    Adjectives instead of outcomes (risk 8)
+                  “This is a game-changer for remote teams and a seamless way to
+                  keep everyone aligned.” Every product says that. Show me one
+                  customer who'd say it unprompted.
+                  fix  Replace the adjective with an observable claim you can
+                       test (“set up in under two minutes in usability tests”).

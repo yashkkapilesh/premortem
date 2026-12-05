@@ -1,0 +1,173 @@
+{
+  "persona": "support-lead",
+  "probes": [
+    {
+      "id": "sup/no-ticket-estimate",
+      "title": "No support load estimate",
+      "kind": "absent",
+      "patterns": [
+        "support (load|volume|tickets|team|cost|impact|lead)|tickets? (volume|per)",
+        "contacts? per|support (will|should|can)|\\bCS\\b|customer success|help ?desk|zendesk|intercom"
+      ],
+      "anchor": [
+        "rollout|launch|support|plan"
+      ],
+      "severity": 4,
+      "likelihood": 4,
+      "tags": [
+        "support"
+      ],
+      "objection": "Nobody asked support. How many new tickets does this create in week one, who answers them, and with what?",
+      "mitigation": "Estimate week-one ticket volume (a similar past launch is a fine baseline), staff for it, and agree an escalation path with the support lead.",
+      "persona": "support-lead"
+    },
+    {
+      "id": "sup/no-docs",
+      "title": "No help docs or macros",
+      "kind": "absent",
+      "patterns": [
+        "help (center|centre|article|docs?)|documentation|\\bdocs\\b|knowledge base|\\bFAQ\\b",
+        "\\bmacros?\\b|onboarding (guide|flow|tour|checklist)|tooltips?|in-app guid|release notes?|changelog"
+      ],
+      "anchor": [
+        "rollout|launch|plan|go[- ]to[- ]market"
+      ],
+      "severity": 3,
+      "likelihood": 4,
+      "tags": [
+        "support"
+      ],
+      "objection": "When a customer asks how this works, what do we link them to? No help article, no macros, no release note.",
+      "mitigation": "Write the help article, two or three support macros and the release note before launch, not after the first ticket.",
+      "persona": "support-lead"
+    },
+    {
+      "id": "sup/big-bang-launch",
+      "title": "Everyone at once",
+      "kind": "present",
+      "patterns": [
+        "\\b(all (users|customers|accounts|teams|workspaces)|every (user|customer|account|workspace)|everyone at once|big[- ]bang|launch to (all|everyone)|100\\s?% of (users|customers)|on by default|default (on|for everyone)|auto[- ]?enabled|forced (update|migration))\\b"
+      ],
+      "unless": [
+        "opt[- ]in|\\bbeta\\b|\\bpilot\\b|\\b\\d{1,2}\\s?%"
+      ],
+      "unless_doc": [
+        "staged|phased|gradual|canary|opt[- ]in|\\bbeta\\b|cohort"
+      ],
+      "severity": 4,
+      "likelihood": 4,
+      "max_hits": 1,
+      "tags": [
+        "rollout"
+      ],
+      "objection": "“{quote}” Turning it on for everyone at once means every confused customer arrives on the same morning. We'll drown.",
+      "mitigation": "Launch opt-in or to a small cohort first, watch ticket volume for a week, and widen only when it is flat.",
+      "persona": "support-lead"
+    },
+    {
+      "id": "sup/no-training",
+      "title": "Support hears about it on launch day",
+      "kind": "absent",
+      "when_doc": [
+        "pricing|\\bprice|billing|\\bplans?\\b|\\btiers?\\b|workflow|redesign|new (ui|interface|navigation|inbox|home)|\\breplace|\\bremov|deprecat|migrat"
+      ],
+      "patterns": [
+        "\\btrain(ing|ed)?\\b|enablement|\\bbriefing\\b|\\bbrief (support|the team|cs)|internal (demo|launch)|playbook"
+      ],
+      "anchor": [
+        "rollout|launch|support|plan"
+      ],
+      "severity": 3,
+      "likelihood": 3,
+      "tags": [
+        "support"
+      ],
+      "objection": "This changes how customers work, and my team hears about it on launch day. Who trains support and CS, and when?",
+      "mitigation": "Run a support and CS briefing a week before launch with a demo, known issues and the escalation path.",
+      "persona": "support-lead"
+    },
+    {
+      "id": "sup/removes-something",
+      "title": "Removes something customers use",
+      "kind": "present",
+      "patterns": [
+        "\\b(remove|removing|sunset\\w*|deprecat\\w*|retire|drop support|no longer (supported|available)|replaces? the (old|existing|current)|kill(ing)? the (old|legacy))\\b"
+      ],
+      "unless_doc": [
+        "migration (path|guide)|transition period|grandfather|notice period|\\d+ days'? notice|announce .{0,30}(in advance|weeks before)"
+      ],
+      "severity": 4,
+      "likelihood": 4,
+      "max_hits": 1,
+      "tags": [
+        "support",
+        "change"
+      ],
+      "objection": "“{quote}” Someone loves the thing we're removing, and they will write in angry. What's the notice period and the migration path?",
+      "mitigation": "Give customers notice (at least 30 days), a migration path, and a macro that explains why it changed and what to use instead.",
+      "persona": "support-lead"
+    },
+    {
+      "id": "sup/no-runbook",
+      "title": "No escalation path",
+      "kind": "absent",
+      "when_doc": [
+        "billing|payments?|\\bcharge|invoice|security|data loss|outage|\\bsync|notifications?|reminders?|\\baccounts?\\b"
+      ],
+      "patterns": [
+        "escalat|on[- ]?call|incident|runbook|\\bsev ?[0-3]\\b|pager|status page"
+      ],
+      "anchor": [
+        "rollout|launch|support|operations|plan"
+      ],
+      "severity": 3,
+      "likelihood": 3,
+      "tags": [
+        "support"
+      ],
+      "objection": "When this breaks for a paying customer, what's the escalation path? There's no runbook and no on-call.",
+      "mitigation": "Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage.",
+      "persona": "support-lead"
+    },
+    {
+      "id": "sup/notification-fatigue",
+      "title": "More notifications, no off switch",
+      "kind": "present",
+      "patterns": [
+        "\\b(notif\\w*|alerts?|reminders?|e-?mails?|push|digests?|nudges?|pings?)\\b.{0,50}\\b(daily|every|each|all|more|automatic\\w*|by default|hourly)\\b",
+        "\\b(daily|every|each|automatic\\w*|hourly)\\b.{0,30}\\b(notif\\w*|alerts?|reminders?|e-?mails?|push|digests?|nudges?)\\b"
+      ],
+      "unless_doc": [
+        "frequency cap|rate[- ]limit|snooze|\\bmute|unsubscribe|opt[- ]out|quiet hours|notification settings"
+      ],
+      "severity": 3,
+      "likelihood": 4,
+      "max_hits": 1,
+      "tags": [
+        "support"
+      ],
+      "objection": "“{quote}” More notifications means more “how do I turn this off” tickets. Where's the off switch?",
+      "mitigation": "Ship a frequency cap, snooze and a one-click opt-out on day one, and track the opt-out rate as a guardrail.",
+      "persona": "support-lead"
+    },
+    {
+      "id": "sup/no-failure-states",
+      "title": "No failure states described",
+      "kind": "absent",
+      "patterns": [
+        "edge cases?|error (states?|messages?|handling)|fail(ure)? (modes?|states?)|what happens (when|if)|\\boffline\\b|empty state|\\bif .{0,40}\\bfails?\\b|\\bfailed\\b|retr(y|ied|ies)"
+      ],
+      "anchor": [
+        "requirement|scope|solution|design|user stor"
+      ],
+      "severity": 2,
+      "likelihood": 4,
+      "tags": [
+        "quality"
+      ],
+      "objection": "What does the customer see when it fails? No error states or edge cases are described, so support will be the first to discover them.",
+      "mitigation": "List the top failure modes and the message the customer sees for each, and give support the same list.",
+      "persona": "support-lead"
+    }
+  ]
+}

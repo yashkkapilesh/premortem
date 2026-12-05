@@ -1,0 +1,204 @@
+{
+  "persona": "staff-engineer",
+  "probes": [
+    {
+      "id": "eng/no-rollback",
+      "title": "No rollback plan",
+      "kind": "absent",
+      "patterns": [
+        "roll ?back|feature[- ]flag|\\bflagg?ed\\b|kill[- ]?switch|\\brevert",
+        "canary|(staged|gradual|phased|percentage) (rollout|release|launch)",
+        "\\b\\d{1,2}\\s?% of (users|accounts|traffic|teams|customers)|dark launch|\\bbeta\\b|\\bpilot\\b"
+      ],
+      "anchor": [
+        "rollout|launch|release|plan|timeline"
+      ],
+      "boost": [
+        {
+          "pattern": "\\b(all users|everyone at once|big[- ]bang|launch to (all|everyone)|100\\s?% of|on by default|for every (user|customer|account))\\b",
+          "likelihood": 1
+        }
+      ],
+      "severity": 5,
+      "likelihood": 4,
+      "tags": [
+        "rollout"
+      ],
+      "objection": "If this goes wrong on launch day, how do we turn it off? I see no flag, no staged rollout and no rollback plan. That's the difference between a bad hour and a bad quarter.",
+      "mitigation": "Ship behind a feature flag with a kill switch, roll out in stages (5%, 25%, 100%) and write the rollback steps down before launch.",
+      "persona": "staff-engineer"
+    },
+    {
+      "id": "eng/external-dependency",
+      "title": "Uncontrolled dependency",
+      "kind": "present",
+      "patterns": [
+        "\\b(depends on|dependent on|dependency|dependencies|relies on|rely on|third[- ]party|vendor|partner (api|team)|integration with|integrates? with|blocked (by|on)|waiting on|upstream|another team|platform team)\\b"
+      ],
+      "unless": [
+        "fallback|\\bSLA\\b|contract signed|already (built|live|integrated|shipped)",
+        "\\bno (new )?(\\w+ )?(infrastructure|vendor|dependenc)"
+      ],
+      "unless_doc": [
+        "fallback|degrade gracefully|graceful degradation"
+      ],
+      "severity": 4,
+      "likelihood": 3,
+      "max_hits": 2,
+      "tags": [
+        "dependency"
+      ],
+      "objection": "“{quote}” That's a dependency we don't control. What's the fallback when it's late, down or changes its terms?",
+      "mitigation": "List each external dependency with an owner, the date it is confirmed by, and a fallback if it slips or fails.",
+      "persona": "staff-engineer"
+    },
+    {
+      "id": "eng/effort-adjectives",
+      "title": "Effort described with adjectives",
+      "kind": "present",
+      "patterns": [
+        "\\b(just|simply|simple|easy|easily|trivial|straightforward|quick win|small change|should be quick|low[- ]effort|only takes)\\b"
+      ],
+      "unless": [
+        "\\bnot (simple|easy|trivial|straightforward)",
+        "\\bjust (as|like|because)\\b",
+        "\\bjust (ask|said)\\b"
+      ],
+      "severity": 3,
+      "likelihood": 4,
+      "max_hits": 2,
+      "tags": [
+        "estimate"
+      ],
+      "objection": "“{quote}” Every incident review I've sat in started with the word “just”. Which part has been spiked, and by whom?",
+      "mitigation": "Replace effort adjectives with an estimate from the engineers who will build it, ideally after a one-week spike on the riskiest part.",
+      "persona": "staff-engineer"
+    },
+    {
+      "id": "eng/optimistic-date",
+      "title": "Date with no buffer",
+      "kind": "present",
+      "patterns": [
+        "\\b(in|within) (\\d+|one|two|three|four|six|a couple of|a few) (days?|weeks?|sprints?)\\b",
+        "\\bby (the )?(end of )?(Q[1-4]|january|february|march|april|may|june|july|august|september|october|november|december)\\b",
+        "\\b(launch|ship|ready|live|go live)s? (by|on|in) "
+      ],
+      "unless": [
+        "buffer|contingency|estimated by|\\bspike\\b|range",
+        "\\bfrom\\b.{0,40}\\bto\\b",
+        "\\btarget\\b|guardrail|baseline"
+      ],
+      "unless_doc": [
+        "buffer|contingency|confidence|\\bP[5-9]0\\b|range of|if we slip|cut first"
+      ],
+      "severity": 3,
+      "likelihood": 4,
+      "max_hits": 1,
+      "tags": [
+        "timeline"
+      ],
+      "objection": "“{quote}” Is that date an estimate from the team or a wish? There's no buffer, and the plan doesn't say what gets cut if we're late.",
+      "mitigation": "Give the date as a range from the team's estimate, name the buffer, and decide now which scope is cut first if it slips.",
+      "persona": "staff-engineer"
+    },
+    {
+      "id": "eng/migration",
+      "title": "Migration without a way back",
+      "kind": "present",
+      "patterns": [
+        "\\bmigrat\\w*|\\bbackfill|schema change|re-?platform|\\brewrite\\b|\\bdeprecat\\w*|replace (the|our) (\\w+ ){0,2}(system|service|backend|database|engine)"
+      ],
+      "unless_doc": [
+        "dry[- ]run|reversible|dual[- ]write|shadow (mode|traffic|period)|migration plan|checksum"
+      ],
+      "severity": 4,
+      "likelihood": 3,
+      "max_hits": 1,
+      "tags": [
+        "data"
+      ],
+      "objection": "“{quote}” Migrations are where data goes missing. Is it reversible, and how do we prove nothing was lost?",
+      "mitigation": "Write a migration plan: a dry run on a copy, a dual-write or shadow period, row-count and checksum checks, and a tested way back.",
+      "persona": "staff-engineer"
+    },
+    {
+      "id": "eng/no-load-plan",
+      "title": "No plan for load",
+      "kind": "absent",
+      "when_doc": [
+        "real[- ]?time|notifications?|\\bpush\\b|every (user|account|message|event|night|morning)|millions?|at scale|\\bsync|background jobs?|streaming|webhooks?|\\bAI\\b|\\bLLM\\b"
+      ],
+      "patterns": [
+        "latency|load[- ]test|throughput|performance|\\bp9[59]\\b|capacity|rate[- ]limit|\\bqps\\b|requests per|scal(e|ing) (plan|test)|cost per (call|request)"
+      ],
+      "anchor": [
+        "architect|technical|solution|design|approach|how it works"
+      ],
+      "severity": 4,
+      "likelihood": 3,
+      "tags": [
+        "scale"
+      ],
+      "objection": "This touches every user, but nothing says what happens under load. What's the latency budget, and what breaks first at ten times today's traffic?",
+      "mitigation": "Set a latency and capacity budget, load-test at 10x current peak before launch, and add rate limits and alerts.",
+      "persona": "staff-engineer"
+    },
+    {
+      "id": "eng/no-test-plan",
+      "title": "No test or QA plan",
+      "kind": "absent",
+      "patterns": [
+        "\\btest(s|ing|ed)?\\b|\\bQA\\b|quality assurance|staging|acceptance criteria|\\be2e\\b|end[- ]to[- ]end|dogfood"
+      ],
+      "anchor": [
+        "rollout|launch|plan|requirement|scope"
+      ],
+      "severity": 3,
+      "likelihood": 3,
+      "tags": [
+        "quality"
+      ],
+      "objection": "How do we know it works before customers find out it doesn't? There's no test or QA plan, not even acceptance criteria.",
+      "mitigation": "Add acceptance criteria per user story and say how each will be tested (automated, staging, dogfooding) before rollout.",
+      "persona": "staff-engineer"
+    },
+    {
+      "id": "eng/data-handling",
+      "title": "Customer data with no security review",
+      "kind": "absent",
+      "when_doc": [
+        "personal data|\\bPII\\b|\\blocation\\b|contacts|email addresses|phone numbers|\\bhealth\\b|payments?|credit card|transcripts?|recordings?|\\bmessages\\b|calendar (data|events|access)|track(ing)? (users|behaviou?r)|\\bcollect|\\bAI\\b|\\bLLM\\b|send .{0,30} to (a |an |the )?(model|vendor|third)"
+      ],
+      "patterns": [
+        "privacy|security review|\\bDPA\\b|GDPR|consent|encrypt|retention period|data retention|anonymi[sz]|pseudonymi[sz]|opt[- ]in|SOC ?2|threat model|\\bDPIA\\b"
+      ],
+      "anchor": [
+        "architect|technical|solution|design|data|approach"
+      ],
+      "severity": 5,
+      "likelihood": 3,
+      "tags": [
+        "security"
+      ],
+      "objection": "This handles customer data, and the proposal never mentions privacy or security. One leak or one bad press cycle costs more than the feature will ever earn.",
+      "mitigation": "Book a security and privacy review: what data is stored, where, for how long, who can see it and how consent works. Sign a DPA with any vendor that sees customer data.",
+      "persona": "staff-engineer"
+    },
+    {
+      "id": "eng/no-owner",
+      "title": "No named owner",
+      "kind": "absent",
+      "patterns": [
+        "\\bowner\\b|\\bowned by\\b|\\bDRI\\b|tech lead|eng(ineering)? lead|accountable|\\bteam:|\\bsquad\\b"
+      ],
+      "severity": 2,
+      "likelihood": 3,
+      "tags": [
+        "ownership"
+      ],
+      "objection": "Who's on call for this at 2am? The proposal has no named owner, team or tech lead.",
+      "mitigation": "Name an owner role for the bet and a tech lead for the build, and say which team carries it after launch.",
+      "persona": "staff-engineer"
+    }
+  ]
+}

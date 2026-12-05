@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "premortem-panel"
+version = "0.1.0"
+description = "A five-seat red-team panel for product bets: a CFO, a staff engineer, a support lead, a competitor PM and a sceptical customer attack your proposal, then a judge writes a kill memo."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "yashkkapilesh" }]
+keywords = ["pre-mortem", "premortem", "product-management", "red-team", "risk", "decision-making", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/yashkkapilesh/premortem"
+Issues = "https://github.com/yashkkapilesh/premortem/issues"
+Changelog = "https://github.com/yashkkapilesh/premortem/blob/main/CHANGELOG.md"
+
+[project.scripts]
+premortem = "premortem.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/premortem"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"src/premortem/report/card.py" = ["E501"]
+"src/premortem/report/html.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["premortem"]
+known-local-folder = ["helpers"]

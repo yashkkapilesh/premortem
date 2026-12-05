@@ -1,0 +1,1299 @@
+{
+  "tool": "premortem",
+  "version": "0.1.0",
+  "document": {
+    "path": "ai-standup-digest.md",
+    "title": "Proposal: AI Standup Digest",
+    "file_number": "E928 5D97"
+  },
+  "finding": "4 of 5 seats would kill this bet",
+  "context": "Survival odds 11%. The most likely cause of failure: no rollback plan, raised by the staff engineer (line 35).",
+  "verdict": {
+    "code": "kill",
+    "label": "Kill",
+    "stamp": "KILL",
+    "survival": 11.3,
+    "reasons": [
+      "Survival odds 11.3% are below the kill line of 35%.",
+      "4 of 5 seats vote to kill (a majority)."
+    ],
+    "fixes_to_proceed": 25
+  },
+  "cause_of_failure": "O7",
+  "counts": {
+    "objections": 35,
+    "critical": 1,
+    "high": 7,
+    "medium": 26,
+    "low": 1,
+    "unsupported_claims": 4,
+    "probes_checked": 40
+  },
+  "seats": [
+    {
+      "persona": "cfo",
+      "name": "CFO",
+      "vote": "kill",
+      "vote_words": "kill",
+      "survival": 69.7,
+      "worst_risk": 16,
+      "objections": [
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "argument": "I would kill this as written. My main worry: There's no number that tells us in three months whether this worked. If we can't fail it, we can't kill it, and zombie projects are the expensive kind. Plus 5 more objections."
+    },
+    {
+      "persona": "staff-engineer",
+      "name": "Staff engineer",
+      "vote": "kill",
+      "vote_words": "kill",
+      "survival": 60.3,
+      "worst_risk": 25,
+      "objections": [
+        "O7",
+        "O8",
+        "O9",
+        "O10",
+        "O11",
+        "O12",
+        "O13"
+      ],
+      "argument": "I would kill this as written. My main worry: If this goes wrong on launch day, how do we turn it off? I see no flag, no staged rollout and no rollback plan. That's the difference between a bad hour and a bad quarter. Plus 6 more objections."
+    },
+    {
+      "persona": "support-lead",
+      "name": "Support lead",
+      "vote": "kill",
+      "vote_words": "kill",
+      "survival": 65.5,
+      "worst_risk": 16,
+      "objections": [
+        "O14",
+        "O15",
+        "O16",
+        "O17",
+        "O18",
+        "O19",
+        "O20"
+      ],
+      "argument": "I would kill this as written. My main worry: “The digest is turned on by default for all workspaces so everyone sees the value.” Turning it on for everyone at once means every confused customer arrives on the same morning. We'll drown. Plus 6 more objections."
+    },
+    {
+      "persona": "competitor-pm",
+      "name": "Competitor PM",
+      "vote": "mitigate",
+      "vote_words": "fix first",
+      "survival": 73.5,
+      "worst_risk": 12,
+      "objections": [
+        "O21",
+        "O22",
+        "O23",
+        "O24",
+        "O25",
+        "O26"
+      ],
+      "argument": "I would back it once my objections are answered. My main worry: You wrote this as if you're the only one shipping. I'd ship the same thing within a quarter of your launch, and nothing here says why customers would stay with you. Plus 5 more objections."
+    },
+    {
+      "persona": "customer",
+      "name": "Sceptical customer",
+      "vote": "kill",
+      "vote_words": "kill",
+      "survival": 56.0,
+      "worst_risk": 16,
+      "objections": [
+        "O27",
+        "O28",
+        "O29",
+        "O30",
+        "O31",
+        "O32",
+        "O33",
+        "O34",
+        "O35"
+      ],
+      "argument": "I would kill this as written. My main worry: “Managers hate running standups and teams want fewer meetings.” Did you ask us, or is this what you hope we think? I see no interview count, survey or ticket data behind it. Plus 8 more objections."
+    }
+  ],
+  "objections": [
+    {
+      "id": "O1",
+      "persona": "cfo",
+      "probe": "cfo/no-success-metric",
+      "title": "No success metric with a number",
+      "line": 30,
+      "quote": "Goals",
+      "severity": 4,
+      "likelihood": 4,
+      "risk": 16,
+      "level": "high",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "There's no number that tells us in three months whether this worked. If we can't fail it, we can't kill it, and zombie projects are the expensive kind.",
+      "mitigation": "Add a success metric with a baseline, a target and a date, plus one guardrail metric that must not get worse.",
+      "tags": [
+        "metrics"
+      ]
+    },
+    {
+      "id": "O2",
+      "persona": "cfo",
+      "probe": "cfo/unit-cost",
+      "title": "Variable cost per user not modelled",
+      "line": 22,
+      "quote": "We send the activity to a large language model API and ask it to write a short digest.",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“We send the activity to a large language model API and ask it to write a short digest.” That's a cost that grows with every user. What does it cost per active account per month at today's volume, and at ten times that?",
+      "mitigation": "Model unit cost: vendor or infrastructure cost per active user per month, at today's volume and at 10x, against what that user pays.",
+      "tags": [
+        "cost"
+      ]
+    },
+    {
+      "id": "O3",
+      "persona": "cfo",
+      "probe": "cfo/vague-metric",
+      "title": "Vague metric",
+      "line": 32,
+      "quote": "Increase engagement with Taskline across all teams.",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“Increase engagement with Taskline across all teams.” By how much? Without a baseline and a target, any result can be called a win, and nobody can ever call this a loss.",
+      "mitigation": "Rewrite it as a target: metric, baseline, target and date (“D30 retention from 22% to 25% by the end of Q2”).",
+      "tags": [
+        "metrics"
+      ]
+    },
+    {
+      "id": "O4",
+      "persona": "cfo",
+      "probe": "cfo/vague-metric",
+      "title": "Vague metric",
+      "line": 33,
+      "quote": "Improve team satisfaction and drive retention.",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“Improve team satisfaction and drive retention.” By how much? Without a baseline and a target, any result can be called a win, and nobody can ever call this a loss.",
+      "mitigation": "Rewrite it as a target: metric, baseline, target and date (“D30 retention from 22% to 25% by the end of Q2”).",
+      "tags": [
+        "metrics"
+      ]
+    },
+    {
+      "id": "O5",
+      "persona": "cfo",
+      "probe": "cfo/no-opportunity-cost",
+      "title": "No opportunity cost",
+      "line": 1,
+      "quote": "Proposal: AI Standup Digest",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "What are we not doing to fund this? Every bet takes people off something else, and this proposal doesn't say what.",
+      "mitigation": "Name what gets deprioritised or delayed to staff this, and why this bet beats it.",
+      "tags": [
+        "cost"
+      ]
+    },
+    {
+      "id": "O6",
+      "persona": "cfo",
+      "probe": "cfo/no-payback",
+      "title": "Spend without a return",
+      "line": 1,
+      "quote": "Proposal: AI Standup Digest",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "You priced the spend but not the return. When does this pay for itself, and what happens to the plan if it takes twice as long?",
+      "mitigation": "Add a payback estimate: expected return per month against total cost, and the month it breaks even.",
+      "tags": [
+        "cost"
+      ]
+    },
+    {
+      "id": "O7",
+      "persona": "staff-engineer",
+      "probe": "eng/no-rollback",
+      "title": "No rollback plan",
+      "line": 35,
+      "quote": "Plan",
+      "severity": 5,
+      "likelihood": 5,
+      "risk": 25,
+      "level": "critical",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "If this goes wrong on launch day, how do we turn it off? I see no flag, no staged rollout and no rollback plan. That's the difference between a bad hour and a bad quarter.",
+      "mitigation": "Ship behind a feature flag with a kill switch, roll out in stages (5%, 25%, 100%) and write the rollback steps down before launch.",
+      "tags": [
+        "rollout"
+      ]
+    },
+    {
+      "id": "O8",
+      "persona": "staff-engineer",
+      "probe": "eng/data-handling",
+      "title": "Customer data with no security review",
+      "line": 19,
+      "quote": "Solution",
+      "severity": 5,
+      "likelihood": 3,
+      "risk": 15,
+      "level": "high",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "This handles customer data, and the proposal never mentions privacy or security. One leak or one bad press cycle costs more than the feature will ever earn.",
+      "mitigation": "Book a security and privacy review: what data is stored, where, for how long, who can see it and how consent works. Sign a DPA with any vendor that sees customer data.",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "O9",
+      "persona": "staff-engineer",
+      "probe": "eng/no-load-plan",
+      "title": "No plan for load",
+      "line": 19,
+      "quote": "Solution",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "This touches every user, but nothing says what happens under load. What's the latency budget, and what breaks first at ten times today's traffic?",
+      "mitigation": "Set a latency and capacity budget, load-test at 10x current peak before launch, and add rate limits and alerts.",
+      "tags": [
+        "scale"
+      ]
+    },
+    {
+      "id": "O10",
+      "persona": "staff-engineer",
+      "probe": "eng/effort-adjectives",
+      "title": "Effort described with adjectives",
+      "line": 27,
+      "quote": "The summarisation itself is simple: it is just a prompt over the activity feed, so the core build should be quick.",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“The summarisation itself is simple: it is just a prompt over the activity feed, so the core build should be quick.” Every incident review I've sat in started with the word “just”. Which part has been spiked, and by whom?",
+      "mitigation": "Replace effort adjectives with an estimate from the engineers who will build it, ideally after a one-week spike on the riskiest part.",
+      "tags": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "O11",
+      "persona": "staff-engineer",
+      "probe": "eng/optimistic-date",
+      "title": "Date with no buffer",
+      "line": 37,
+      "quote": "Two engineers will build it in three weeks and we launch to all users by end of January.",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“Two engineers will build it in three weeks and we launch to all users by end of January.” Is that date an estimate from the team or a wish? There's no buffer, and the plan doesn't say what gets cut if we're late.",
+      "mitigation": "Give the date as a range from the team's estimate, name the buffer, and decide now which scope is cut first if it slips.",
+      "tags": [
+        "timeline"
+      ]
+    },
+    {
+      "id": "O12",
+      "persona": "staff-engineer",
+      "probe": "eng/external-dependency",
+      "title": "Uncontrolled dependency",
+      "line": 38,
+      "quote": "The integration with the notifications platform team depends on their new scheduler, which is scheduled for December.",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“The integration with the notifications platform team depends on their new scheduler, which is scheduled for December.” That's a dependency we don't control. What's the fallback when it's late, down or changes its terms?",
+      "mitigation": "List each external dependency with an owner, the date it is confirmed by, and a fallback if it slips or fails.",
+      "tags": [
+        "dependency"
+      ]
+    },
+    {
+      "id": "O13",
+      "persona": "staff-engineer",
+      "probe": "eng/no-test-plan",
+      "title": "No test or QA plan",
+      "line": 35,
+      "quote": "Plan",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "How do we know it works before customers find out it doesn't? There's no test or QA plan, not even acceptance criteria.",
+      "mitigation": "Add acceptance criteria per user story and say how each will be tested (automated, staging, dogfooding) before rollout.",
+      "tags": [
+        "quality"
+      ]
+    },
+    {
+      "id": "O14",
+      "persona": "support-lead",
+      "probe": "sup/big-bang-launch",
+      "title": "Everyone at once",
+      "line": 24,
+      "quote": "The digest is turned on by default for all workspaces so everyone sees the value.",
+      "severity": 4,
+      "likelihood": 4,
+      "risk": 16,
+      "level": "high",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“The digest is turned on by default for all workspaces so everyone sees the value.” Turning it on for everyone at once means every confused customer arrives on the same morning. We'll drown.",
+      "mitigation": "Launch opt-in or to a small cohort first, watch ticket volume for a week, and widen only when it is flat.",
+      "tags": [
+        "rollout"
+      ]
+    },
+    {
+      "id": "O15",
+      "persona": "support-lead",
+      "probe": "sup/no-ticket-estimate",
+      "title": "No support load estimate",
+      "line": 35,
+      "quote": "Plan",
+      "severity": 4,
+      "likelihood": 4,
+      "risk": 16,
+      "level": "high",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "Nobody asked support. How many new tickets does this create in week one, who answers them, and with what?",
+      "mitigation": "Estimate week-one ticket volume (a similar past launch is a fine baseline), staff for it, and agree an escalation path with the support lead.",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "O16",
+      "persona": "support-lead",
+      "probe": "sup/notification-fatigue",
+      "title": "More notifications, no off switch",
+      "line": 7,
+      "quote": "Every morning, Taskline will send each team an AI-written digest of what changed yesterday: tasks completed, tasks that slipped, and who is blocked.",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“Every morning, Taskline will send each team an AI-written digest of what changed yesterday: tasks completed, tasks that slipped, and who is blocked.” More notifications means more “how do I turn this off” tickets. Where's the off switch?",
+      "mitigation": "Ship a frequency cap, snooze and a one-click opt-out on day one, and track the opt-out rate as a guardrail.",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "O17",
+      "persona": "support-lead",
+      "probe": "sup/no-docs",
+      "title": "No help docs or macros",
+      "line": 35,
+      "quote": "Plan",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "When a customer asks how this works, what do we link them to? No help article, no macros, no release note.",
+      "mitigation": "Write the help article, two or three support macros and the release note before launch, not after the first ticket.",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "O18",
+      "persona": "support-lead",
+      "probe": "sup/no-runbook",
+      "title": "No escalation path",
+      "line": 35,
+      "quote": "Plan",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "When this breaks for a paying customer, what's the escalation path? There's no runbook and no on-call.",
+      "mitigation": "Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage.",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "O19",
+      "persona": "support-lead",
+      "probe": "sup/no-training",
+      "title": "Support hears about it on launch day",
+      "line": 35,
+      "quote": "Plan",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "This changes how customers work, and my team hears about it on launch day. Who trains support and CS, and when?",
+      "mitigation": "Run a support and CS briefing a week before launch with a demo, known issues and the escalation path.",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "O20",
+      "persona": "support-lead",
+      "probe": "sup/no-failure-states",
+      "title": "No failure states described",
+      "line": 19,
+      "quote": "Solution",
+      "severity": 2,
+      "likelihood": 4,
+      "risk": 8,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "What does the customer see when it fails? No error states or edge cases are described, so support will be the first to discover them.",
+      "mitigation": "List the top failure modes and the message the customer sees for each, and give support the same list.",
+      "tags": [
+        "quality"
+      ]
+    },
+    {
+      "id": "O21",
+      "persona": "competitor-pm",
+      "probe": "comp/no-competition",
+      "title": "Competition ignored",
+      "line": 5,
+      "quote": "Summary",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "You wrote this as if you're the only one shipping. I'd ship the same thing within a quarter of your launch, and nothing here says why customers would stay with you.",
+      "mitigation": "Add a competition section: who already offers this, how they would respond, and what makes yours hard to copy.",
+      "tags": [
+        "market"
+      ]
+    },
+    {
+      "id": "O22",
+      "persona": "competitor-pm",
+      "probe": "comp/rented-ai",
+      "title": "AI anyone can rent",
+      "line": 7,
+      "quote": "Every morning, Taskline will send each team an AI-written digest of what changed yesterday: tasks completed, tasks that slipped, and who is blocked.",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“Every morning, Taskline will send each team an AI-written digest of what changed yesterday: tasks completed, tasks that slipped, and who is blocked.” Every competitor has an AI roadmap with the same models behind it. What do you have that they can't rent by the token?",
+      "mitigation": "Say what makes the AI version yours: proprietary data, workflow position or evaluation results that a rival using the same model can't match.",
+      "tags": [
+        "market"
+      ]
+    },
+    {
+      "id": "O23",
+      "persona": "competitor-pm",
+      "probe": "comp/first-mover-claim",
+      "title": "First-mover claim",
+      "line": 16,
+      "quote": "No one else offers an AI digest built into the task list, so we will be first to market.",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": true,
+      "objection": "“No one else offers an AI digest built into the task list, so we will be first to market.” My team would love to prove that wrong. Being first is a head start of a few months, not a moat.",
+      "mitigation": "Back the claim with a dated competitor scan, or drop it and argue from what is hard to copy instead.",
+      "tags": [
+        "market"
+      ]
+    },
+    {
+      "id": "O24",
+      "persona": "competitor-pm",
+      "probe": "comp/no-moat",
+      "title": "Nothing hard to copy",
+      "line": 12,
+      "quote": "Why",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "What stops me copying this? If it's a feature, I can clone it. If it's your data or your distribution, say so.",
+      "mitigation": "Name the advantage that compounds (data, distribution, integrations or switching cost) and how this bet strengthens it.",
+      "tags": [
+        "market"
+      ]
+    },
+    {
+      "id": "O25",
+      "persona": "competitor-pm",
+      "probe": "comp/price-war",
+      "title": "Business case can't survive a price cut",
+      "line": 41,
+      "quote": "Pricing",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "Your price is a number I can beat on Monday. What happens to the business case if I bundle this for free?",
+      "mitigation": "Stress-test the business case against a competitor offering this for free, and say what still makes customers pay.",
+      "tags": [
+        "market",
+        "pricing"
+      ]
+    },
+    {
+      "id": "O26",
+      "persona": "competitor-pm",
+      "probe": "comp/no-why-now",
+      "title": "No reason it has to be now",
+      "line": 5,
+      "quote": "Summary",
+      "severity": 2,
+      "likelihood": 3,
+      "risk": 6,
+      "level": "low",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "Why now? If the window is real, say what closes it. If it isn't, this can wait for a better-evidenced quarter.",
+      "mitigation": "Add a “why now” paragraph: what changed in the market, and what it costs to wait two quarters.",
+      "tags": [
+        "market"
+      ]
+    },
+    {
+      "id": "O27",
+      "persona": "customer",
+      "probe": "cust/unvalidated-claim",
+      "title": "Customer claim with no evidence",
+      "line": 14,
+      "quote": "Managers hate running standups and teams want fewer meetings.",
+      "severity": 4,
+      "likelihood": 4,
+      "risk": 16,
+      "level": "high",
+      "kind": "present",
+      "unsupported_claim": true,
+      "objection": "“Managers hate running standups and teams want fewer meetings.” Did you ask us, or is this what you hope we think? I see no interview count, survey or ticket data behind it.",
+      "mitigation": "Back each customer claim with evidence (number of interviews, a survey result, a ticket count) or rewrite it as a hypothesis to test.",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "O28",
+      "persona": "customer",
+      "probe": "cust/unvalidated-claim",
+      "title": "Customer claim with no evidence",
+      "line": 14,
+      "quote": "Remote teams are desperate for async rituals, and users will love getting their morning summary in one place.",
+      "severity": 4,
+      "likelihood": 4,
+      "risk": 16,
+      "level": "high",
+      "kind": "present",
+      "unsupported_claim": true,
+      "objection": "“Remote teams are desperate for async rituals, and users will love getting their morning summary in one place.” Did you ask us, or is this what you hope we think? I see no interview count, survey or ticket data behind it.",
+      "mitigation": "Back each customer claim with evidence (number of interviews, a survey result, a ticket count) or rewrite it as a hypothesis to test.",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "O29",
+      "persona": "customer",
+      "probe": "cust/no-evidence",
+      "title": "No customer evidence at all",
+      "line": 12,
+      "quote": "Why",
+      "severity": 5,
+      "likelihood": 3,
+      "risk": 15,
+      "level": "high",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "There's no evidence in here that I have this problem. No interviews, no tickets, no usage data. You're asking me to change how I work on a hunch.",
+      "mitigation": "Talk to five to eight target customers before building, or run a fake-door test, and add what you learned with counts.",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "O30",
+      "persona": "customer",
+      "probe": "cust/no-problem",
+      "title": "Feature without a problem",
+      "line": 1,
+      "quote": "Proposal: AI Standup Digest",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "I read the whole thing and still don't know what problem of mine this solves. You describe the feature, not my day.",
+      "mitigation": "Open with the customer problem in their words: who has it, how often, and what they do today instead.",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "O31",
+      "persona": "customer",
+      "probe": "cust/data-trust",
+      "title": "Reads my data without saying how",
+      "line": 19,
+      "quote": "Solution",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "You want to read my data. Who else sees it, is it used for training, and how do I switch it off? Until you answer that, I'm not turning it on.",
+      "mitigation": "Tell customers plainly what is collected, where it goes and how long it is kept, and give them an off switch and a delete button.",
+      "tags": [
+        "trust"
+      ]
+    },
+    {
+      "id": "O32",
+      "persona": "customer",
+      "probe": "cust/switching-cost",
+      "title": "Asks customers to change habits",
+      "line": 19,
+      "quote": "Solution",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "You're asking me to change how I work. What's in it for me in the first five minutes, and who helps me move my stuff?",
+      "mitigation": "Design the first-run experience: what the customer gets in five minutes, plus an import or migration path for existing work.",
+      "tags": [
+        "adoption"
+      ]
+    },
+    {
+      "id": "O33",
+      "persona": "customer",
+      "probe": "cust/assumed-willingness-to-pay",
+      "title": "Assumes customers will pay",
+      "line": 41,
+      "quote": "Pricing",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "You're assuming I'll pay for this. Did anyone actually say they would, with money rather than a nod?",
+      "mitigation": "Test willingness to pay before building: a pricing page test, a paid pilot or a few letters of intent.",
+      "tags": [
+        "pricing",
+        "evidence"
+      ]
+    },
+    {
+      "id": "O34",
+      "persona": "customer",
+      "probe": "cust/no-segment",
+      "title": "No target segment",
+      "line": 5,
+      "quote": "Summary",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "Who exactly is this for? “Users” is everyone, so it's no one. If I'm not in the target segment, tell me now.",
+      "mitigation": "Name the target segment and persona, and how many accounts fit it today.",
+      "tags": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "O35",
+      "persona": "customer",
+      "probe": "cust/marketing-adjectives",
+      "title": "Adjectives instead of outcomes",
+      "line": 9,
+      "quote": "This is a game-changer for remote teams and a seamless way to keep everyone aligned.",
+      "severity": 2,
+      "likelihood": 4,
+      "risk": 8,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": true,
+      "objection": "“This is a game-changer for remote teams and a seamless way to keep everyone aligned.” Every product says that. Show me one customer who'd say it unprompted.",
+      "mitigation": "Replace the adjective with an observable claim you can test (“set up in under two minutes in usability tests”).",
+      "tags": [
+        "evidence"
+      ]
+    }
+  ],
+  "mitigations": [
+    {
+      "rank": 1,
+      "probe": "cust/unvalidated-claim",
+      "persona": "customer",
+      "objections": [
+        "O27",
+        "O28"
+      ],
+      "lines": [
+        14
+      ],
+      "title": "Customer claim with no evidence",
+      "action": "Back each customer claim with evidence (number of interviews, a survey result, a ticket count) or rewrite it as a hypothesis to test.",
+      "worst_risk": 16,
+      "survival_after": 13.4
+    },
+    {
+      "rank": 2,
+      "probe": "eng/no-rollback",
+      "persona": "staff-engineer",
+      "objections": [
+        "O7"
+      ],
+      "lines": [
+        35
+      ],
+      "title": "No rollback plan",
+      "action": "Ship behind a feature flag with a kill switch, roll out in stages (5%, 25%, 100%) and write the rollback steps down before launch.",
+      "worst_risk": 25,
+      "survival_after": 15.3
+    },
+    {
+      "rank": 3,
+      "probe": "cfo/vague-metric",
+      "persona": "cfo",
+      "objections": [
+        "O3",
+        "O4"
+      ],
+      "lines": [
+        32,
+        33
+      ],
+      "title": "Vague metric",
+      "action": "Rewrite it as a target: metric, baseline, target and date (“D30 retention from 22% to 25% by the end of Q2”).",
+      "worst_risk": 12,
+      "survival_after": 17.3
+    },
+    {
+      "rank": 4,
+      "probe": "sup/big-bang-launch",
+      "persona": "support-lead",
+      "objections": [
+        "O14"
+      ],
+      "lines": [
+        24
+      ],
+      "title": "Everyone at once",
+      "action": "Launch opt-in or to a small cohort first, watch ticket volume for a week, and widen only when it is flat.",
+      "worst_risk": 16,
+      "survival_after": 18.8
+    },
+    {
+      "rank": 5,
+      "probe": "cfo/no-success-metric",
+      "persona": "cfo",
+      "objections": [
+        "O1"
+      ],
+      "lines": [
+        30
+      ],
+      "title": "No success metric with a number",
+      "action": "Add a success metric with a baseline, a target and a date, plus one guardrail metric that must not get worse.",
+      "worst_risk": 16,
+      "survival_after": 20.5
+    },
+    {
+      "rank": 6,
+      "probe": "sup/no-ticket-estimate",
+      "persona": "support-lead",
+      "objections": [
+        "O15"
+      ],
+      "lines": [
+        35
+      ],
+      "title": "No support load estimate",
+      "action": "Estimate week-one ticket volume (a similar past launch is a fine baseline), staff for it, and agree an escalation path with the support lead.",
+      "worst_risk": 16,
+      "survival_after": 22.3
+    },
+    {
+      "rank": 7,
+      "probe": "cust/no-evidence",
+      "persona": "customer",
+      "objections": [
+        "O29"
+      ],
+      "lines": [
+        12
+      ],
+      "title": "No customer evidence at all",
+      "action": "Talk to five to eight target customers before building, or run a fake-door test, and add what you learned with counts.",
+      "worst_risk": 15,
+      "survival_after": 24.1
+    },
+    {
+      "rank": 8,
+      "probe": "eng/data-handling",
+      "persona": "staff-engineer",
+      "objections": [
+        "O8"
+      ],
+      "lines": [
+        19
+      ],
+      "title": "Customer data with no security review",
+      "action": "Book a security and privacy review: what data is stored, where, for how long, who can see it and how consent works. Sign a DPA with any vendor that sees customer data.",
+      "worst_risk": 15,
+      "survival_after": 26.0
+    },
+    {
+      "rank": 9,
+      "probe": "cust/no-problem",
+      "persona": "customer",
+      "objections": [
+        "O30"
+      ],
+      "lines": [
+        1
+      ],
+      "title": "Feature without a problem",
+      "action": "Open with the customer problem in their words: who has it, how often, and what they do today instead.",
+      "worst_risk": 12,
+      "survival_after": 27.7
+    },
+    {
+      "rank": 10,
+      "probe": "comp/no-competition",
+      "persona": "competitor-pm",
+      "objections": [
+        "O21"
+      ],
+      "lines": [
+        5
+      ],
+      "title": "Competition ignored",
+      "action": "Add a competition section: who already offers this, how they would respond, and what makes yours hard to copy.",
+      "worst_risk": 12,
+      "survival_after": 29.4
+    },
+    {
+      "rank": 11,
+      "probe": "comp/rented-ai",
+      "persona": "competitor-pm",
+      "objections": [
+        "O22"
+      ],
+      "lines": [
+        7
+      ],
+      "title": "AI anyone can rent",
+      "action": "Say what makes the AI version yours: proprietary data, workflow position or evaluation results that a rival using the same model can't match.",
+      "worst_risk": 12,
+      "survival_after": 31.3
+    },
+    {
+      "rank": 12,
+      "probe": "sup/notification-fatigue",
+      "persona": "support-lead",
+      "objections": [
+        "O16"
+      ],
+      "lines": [
+        7
+      ],
+      "title": "More notifications, no off switch",
+      "action": "Ship a frequency cap, snooze and a one-click opt-out on day one, and track the opt-out rate as a guardrail.",
+      "worst_risk": 12,
+      "survival_after": 33.3
+    },
+    {
+      "rank": 13,
+      "probe": "comp/first-mover-claim",
+      "persona": "competitor-pm",
+      "objections": [
+        "O23"
+      ],
+      "lines": [
+        16
+      ],
+      "title": "First-mover claim",
+      "action": "Back the claim with a dated competitor scan, or drop it and argue from what is hard to copy instead.",
+      "worst_risk": 12,
+      "survival_after": 35.4
+    },
+    {
+      "rank": 14,
+      "probe": "cust/data-trust",
+      "persona": "customer",
+      "objections": [
+        "O31"
+      ],
+      "lines": [
+        19
+      ],
+      "title": "Reads my data without saying how",
+      "action": "Tell customers plainly what is collected, where it goes and how long it is kept, and give them an off switch and a delete button.",
+      "worst_risk": 12,
+      "survival_after": 37.7
+    },
+    {
+      "rank": 15,
+      "probe": "cust/switching-cost",
+      "persona": "customer",
+      "objections": [
+        "O32"
+      ],
+      "lines": [
+        19
+      ],
+      "title": "Asks customers to change habits",
+      "action": "Design the first-run experience: what the customer gets in five minutes, plus an import or migration path for existing work.",
+      "worst_risk": 12,
+      "survival_after": 40.1
+    },
+    {
+      "rank": 16,
+      "probe": "eng/no-load-plan",
+      "persona": "staff-engineer",
+      "objections": [
+        "O9"
+      ],
+      "lines": [
+        19
+      ],
+      "title": "No plan for load",
+      "action": "Set a latency and capacity budget, load-test at 10x current peak before launch, and add rate limits and alerts.",
+      "worst_risk": 12,
+      "survival_after": 42.7
+    },
+    {
+      "rank": 17,
+      "probe": "cfo/unit-cost",
+      "persona": "cfo",
+      "objections": [
+        "O2"
+      ],
+      "lines": [
+        22
+      ],
+      "title": "Variable cost per user not modelled",
+      "action": "Model unit cost: vendor or infrastructure cost per active user per month, at today's volume and at 10x, against what that user pays.",
+      "worst_risk": 12,
+      "survival_after": 45.4
+    },
+    {
+      "rank": 18,
+      "probe": "eng/effort-adjectives",
+      "persona": "staff-engineer",
+      "objections": [
+        "O10"
+      ],
+      "lines": [
+        27
+      ],
+      "title": "Effort described with adjectives",
+      "action": "Replace effort adjectives with an estimate from the engineers who will build it, ideally after a one-week spike on the riskiest part.",
+      "worst_risk": 12,
+      "survival_after": 48.3
+    },
+    {
+      "rank": 19,
+      "probe": "sup/no-docs",
+      "persona": "support-lead",
+      "objections": [
+        "O17"
+      ],
+      "lines": [
+        35
+      ],
+      "title": "No help docs or macros",
+      "action": "Write the help article, two or three support macros and the release note before launch, not after the first ticket.",
+      "worst_risk": 12,
+      "survival_after": 51.4
+    },
+    {
+      "rank": 20,
+      "probe": "eng/optimistic-date",
+      "persona": "staff-engineer",
+      "objections": [
+        "O11"
+      ],
+      "lines": [
+        37
+      ],
+      "title": "Date with no buffer",
+      "action": "Give the date as a range from the team's estimate, name the buffer, and decide now which scope is cut first if it slips.",
+      "worst_risk": 12,
+      "survival_after": 54.7
+    },
+    {
+      "rank": 21,
+      "probe": "eng/external-dependency",
+      "persona": "staff-engineer",
+      "objections": [
+        "O12"
+      ],
+      "lines": [
+        38
+      ],
+      "title": "Uncontrolled dependency",
+      "action": "List each external dependency with an owner, the date it is confirmed by, and a fallback if it slips or fails.",
+      "worst_risk": 12,
+      "survival_after": 58.1
+    },
+    {
+      "rank": 22,
+      "probe": "cust/assumed-willingness-to-pay",
+      "persona": "customer",
+      "objections": [
+        "O33"
+      ],
+      "lines": [
+        41
+      ],
+      "title": "Assumes customers will pay",
+      "action": "Test willingness to pay before building: a pricing page test, a paid pilot or a few letters of intent.",
+      "worst_risk": 12,
+      "survival_after": 61.9
+    },
+    {
+      "rank": 23,
+      "probe": "cfo/no-opportunity-cost",
+      "persona": "cfo",
+      "objections": [
+        "O5"
+      ],
+      "lines": [
+        1
+      ],
+      "title": "No opportunity cost",
+      "action": "Name what gets deprioritised or delayed to staff this, and why this bet beats it.",
+      "worst_risk": 9,
+      "survival_after": 64.8
+    },
+    {
+      "rank": 24,
+      "probe": "cfo/no-payback",
+      "persona": "cfo",
+      "objections": [
+        "O6"
+      ],
+      "lines": [
+        1
+      ],
+      "title": "Spend without a return",
+      "action": "Add a payback estimate: expected return per month against total cost, and the month it breaks even.",
+      "worst_risk": 9,
+      "survival_after": 67.8
+    },
+    {
+      "rank": 25,
+      "probe": "cust/no-segment",
+      "persona": "customer",
+      "objections": [
+        "O34"
+      ],
+      "lines": [
+        5
+      ],
+      "title": "No target segment",
+      "action": "Name the target segment and persona, and how many accounts fit it today.",
+      "worst_risk": 9,
+      "survival_after": 71.0
+    },
+    {
+      "rank": 26,
+      "probe": "comp/no-moat",
+      "persona": "competitor-pm",
+      "objections": [
+        "O24"
+      ],
+      "lines": [
+        12
+      ],
+      "title": "Nothing hard to copy",
+      "action": "Name the advantage that compounds (data, distribution, integrations or switching cost) and how this bet strengthens it.",
+      "worst_risk": 9,
+      "survival_after": 74.4
+    },
+    {
+      "rank": 27,
+      "probe": "eng/no-test-plan",
+      "persona": "staff-engineer",
+      "objections": [
+        "O13"
+      ],
+      "lines": [
+        35
+      ],
+      "title": "No test or QA plan",
+      "action": "Add acceptance criteria per user story and say how each will be tested (automated, staging, dogfooding) before rollout.",
+      "worst_risk": 9,
+      "survival_after": 77.9
+    },
+    {
+      "rank": 28,
+      "probe": "sup/no-runbook",
+      "persona": "support-lead",
+      "objections": [
+        "O18"
+      ],
+      "lines": [
+        35
+      ],
+      "title": "No escalation path",
+      "action": "Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage.",
+      "worst_risk": 9,
+      "survival_after": 81.5
+    },
+    {
+      "rank": 29,
+      "probe": "sup/no-training",
+      "persona": "support-lead",
+      "objections": [
+        "O19"
+      ],
+      "lines": [
+        35
+      ],
+      "title": "Support hears about it on launch day",
+      "action": "Run a support and CS briefing a week before launch with a demo, known issues and the escalation path.",
+      "worst_risk": 9,
+      "survival_after": 85.4
+    },
+    {
+      "rank": 30,
+      "probe": "comp/price-war",
+      "persona": "competitor-pm",
+      "objections": [
+        "O25"
+      ],
+      "lines": [
+        41
+      ],
+      "title": "Business case can't survive a price cut",
+      "action": "Stress-test the business case against a competitor offering this for free, and say what still makes customers pay.",
+      "worst_risk": 9,
+      "survival_after": 89.4
+    },
+    {
+      "rank": 31,
+      "probe": "cust/marketing-adjectives",
+      "persona": "customer",
+      "objections": [
+        "O35"
+      ],
+      "lines": [
+        9
+      ],
+      "title": "Adjectives instead of outcomes",
+      "action": "Replace the adjective with an observable claim you can test (“set up in under two minutes in usability tests”).",
+      "worst_risk": 8,
+      "survival_after": 93.1
+    },
+    {
+      "rank": 32,
+      "probe": "sup/no-failure-states",
+      "persona": "support-lead",
+      "objections": [
+        "O20"
+      ],
+      "lines": [
+        19
+      ],
+      "title": "No failure states described",
+      "action": "List the top failure modes and the message the customer sees for each, and give support the same list.",
+      "worst_risk": 8,
+      "survival_after": 97.0
+    },
+    {
+      "rank": 33,
+      "probe": "comp/no-why-now",
+      "persona": "competitor-pm",
+      "objections": [
+        "O26"
+      ],
+      "lines": [
+        5
+      ],
+      "title": "No reason it has to be now",
+      "action": "Add a “why now” paragraph: what changed in the market, and what it costs to wait two quarters.",
+      "worst_risk": 6,
+      "survival_after": 100.0
+    }
+  ],
+  "settings": {
+    "kill_under": 35.0,
+    "proceed_at": 70.0,
+    "kill_votes": 3
+  },
+  "badge": "![premortem: kill, 11% survival](https://img.shields.io/badge/premortem-kill%2C%2011%25%20survival-red)"
+}

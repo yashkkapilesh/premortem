@@ -1,0 +1,1795 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "premortem",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/yashkkapilesh/premortem",
+          "rules": [
+            {
+              "id": "cfo/no-success-metric",
+              "name": "cfo-no-success-metric",
+              "shortDescription": {
+                "text": "No success metric with a number"
+              },
+              "fullDescription": {
+                "text": "CFO: No success metric with a number"
+              },
+              "help": {
+                "text": "Add a success metric with a baseline, a target and a date, plus one guardrail metric that must not get worse."
+              },
+              "properties": {
+                "persona": "cfo",
+                "tags": [
+                  "metrics"
+                ]
+              }
+            },
+            {
+              "id": "cfo/unit-cost",
+              "name": "cfo-unit-cost",
+              "shortDescription": {
+                "text": "Variable cost per user not modelled"
+              },
+              "fullDescription": {
+                "text": "CFO: Variable cost per user not modelled"
+              },
+              "help": {
+                "text": "Model unit cost: vendor or infrastructure cost per active user per month, at today's volume and at 10x, against what that user pays."
+              },
+              "properties": {
+                "persona": "cfo",
+                "tags": [
+                  "cost"
+                ]
+              }
+            },
+            {
+              "id": "cfo/vague-metric",
+              "name": "cfo-vague-metric",
+              "shortDescription": {
+                "text": "Vague metric"
+              },
+              "fullDescription": {
+                "text": "CFO: Vague metric"
+              },
+              "help": {
+                "text": "Rewrite it as a target: metric, baseline, target and date (“D30 retention from 22% to 25% by the end of Q2”)."
+              },
+              "properties": {
+                "persona": "cfo",
+                "tags": [
+                  "metrics"
+                ]
+              }
+            },
+            {
+              "id": "cfo/no-opportunity-cost",
+              "name": "cfo-no-opportunity-cost",
+              "shortDescription": {
+                "text": "No opportunity cost"
+              },
+              "fullDescription": {
+                "text": "CFO: No opportunity cost"
+              },
+              "help": {
+                "text": "Name what gets deprioritised or delayed to staff this, and why this bet beats it."
+              },
+              "properties": {
+                "persona": "cfo",
+                "tags": [
+                  "cost"
+                ]
+              }
+            },
+            {
+              "id": "cfo/no-payback",
+              "name": "cfo-no-payback",
+              "shortDescription": {
+                "text": "Spend without a return"
+              },
+              "fullDescription": {
+                "text": "CFO: Spend without a return"
+              },
+              "help": {
+                "text": "Add a payback estimate: expected return per month against total cost, and the month it breaks even."
+              },
+              "properties": {
+                "persona": "cfo",
+                "tags": [
+                  "cost"
+                ]
+              }
+            },
+            {
+              "id": "eng/no-rollback",
+              "name": "eng-no-rollback",
+              "shortDescription": {
+                "text": "No rollback plan"
+              },
+              "fullDescription": {
+                "text": "Staff engineer: No rollback plan"
+              },
+              "help": {
+                "text": "Ship behind a feature flag with a kill switch, roll out in stages (5%, 25%, 100%) and write the rollback steps down before launch."
+              },
+              "properties": {
+                "persona": "staff-engineer",
+                "tags": [
+                  "rollout"
+                ]
+              }
+            },
+            {
+              "id": "eng/data-handling",
+              "name": "eng-data-handling",
+              "shortDescription": {
+                "text": "Customer data with no security review"
+              },
+              "fullDescription": {
+                "text": "Staff engineer: Customer data with no security review"
+              },
+              "help": {
+                "text": "Book a security and privacy review: what data is stored, where, for how long, who can see it and how consent works. Sign a DPA with any vendor that sees customer data."
+              },
+              "properties": {
+                "persona": "staff-engineer",
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "eng/no-load-plan",
+              "name": "eng-no-load-plan",
+              "shortDescription": {
+                "text": "No plan for load"
+              },
+              "fullDescription": {
+                "text": "Staff engineer: No plan for load"
+              },
+              "help": {
+                "text": "Set a latency and capacity budget, load-test at 10x current peak before launch, and add rate limits and alerts."
+              },
+              "properties": {
+                "persona": "staff-engineer",
+                "tags": [
+                  "scale"
+                ]
+              }
+            },
+            {
+              "id": "eng/effort-adjectives",
+              "name": "eng-effort-adjectives",
+              "shortDescription": {
+                "text": "Effort described with adjectives"
+              },
+              "fullDescription": {
+                "text": "Staff engineer: Effort described with adjectives"
+              },
+              "help": {
+                "text": "Replace effort adjectives with an estimate from the engineers who will build it, ideally after a one-week spike on the riskiest part."
+              },
+              "properties": {
+                "persona": "staff-engineer",
+                "tags": [
+                  "estimate"
+                ]
+              }
+            },
+            {
+              "id": "eng/optimistic-date",
+              "name": "eng-optimistic-date",
+              "shortDescription": {
+                "text": "Date with no buffer"
+              },
+              "fullDescription": {
+                "text": "Staff engineer: Date with no buffer"
+              },
+              "help": {
+                "text": "Give the date as a range from the team's estimate, name the buffer, and decide now which scope is cut first if it slips."
+              },
+              "properties": {
+                "persona": "staff-engineer",
+                "tags": [
+                  "timeline"
+                ]
+              }
+            },
+            {
+              "id": "eng/external-dependency",
+              "name": "eng-external-dependency",
+              "shortDescription": {
+                "text": "Uncontrolled dependency"
+              },
+              "fullDescription": {
+                "text": "Staff engineer: Uncontrolled dependency"
+              },
+              "help": {
+                "text": "List each external dependency with an owner, the date it is confirmed by, and a fallback if it slips or fails."
+              },
+              "properties": {
+                "persona": "staff-engineer",
+                "tags": [
+                  "dependency"
+                ]
+              }
+            },
+            {
+              "id": "eng/no-test-plan",
+              "name": "eng-no-test-plan",
+              "shortDescription": {
+                "text": "No test or QA plan"
+              },
+              "fullDescription": {
+                "text": "Staff engineer: No test or QA plan"
+              },
+              "help": {
+                "text": "Add acceptance criteria per user story and say how each will be tested (automated, staging, dogfooding) before rollout."
+              },
+              "properties": {
+                "persona": "staff-engineer",
+                "tags": [
+                  "quality"
+                ]
+              }
+            },
+            {
+              "id": "sup/big-bang-launch",
+              "name": "sup-big-bang-launch",
+              "shortDescription": {
+                "text": "Everyone at once"
+              },
+              "fullDescription": {
+                "text": "Support lead: Everyone at once"
+              },
+              "help": {
+                "text": "Launch opt-in or to a small cohort first, watch ticket volume for a week, and widen only when it is flat."
+              },
+              "properties": {
+                "persona": "support-lead",
+                "tags": [
+                  "rollout"
+                ]
+              }
+            },
+            {
+              "id": "sup/no-ticket-estimate",
+              "name": "sup-no-ticket-estimate",
+              "shortDescription": {
+                "text": "No support load estimate"
+              },
+              "fullDescription": {
+                "text": "Support lead: No support load estimate"
+              },
+              "help": {
+                "text": "Estimate week-one ticket volume (a similar past launch is a fine baseline), staff for it, and agree an escalation path with the support lead."
+              },
+              "properties": {
+                "persona": "support-lead",
+                "tags": [
+                  "support"
+                ]
+              }
+            },
+            {
+              "id": "sup/notification-fatigue",
+              "name": "sup-notification-fatigue",
+              "shortDescription": {
+                "text": "More notifications, no off switch"
+              },
+              "fullDescription": {
+                "text": "Support lead: More notifications, no off switch"
+              },
+              "help": {
+                "text": "Ship a frequency cap, snooze and a one-click opt-out on day one, and track the opt-out rate as a guardrail."
+              },
+              "properties": {
+                "persona": "support-lead",
+                "tags": [
+                  "support"
+                ]
+              }
+            },
+            {
+              "id": "sup/no-docs",
+              "name": "sup-no-docs",
+              "shortDescription": {
+                "text": "No help docs or macros"
+              },
+              "fullDescription": {
+                "text": "Support lead: No help docs or macros"
+              },
+              "help": {
+                "text": "Write the help article, two or three support macros and the release note before launch, not after the first ticket."
+              },
+              "properties": {
+                "persona": "support-lead",
+                "tags": [
+                  "support"
+                ]
+              }
+            },
+            {
+              "id": "sup/no-runbook",
+              "name": "sup-no-runbook",
+              "shortDescription": {
+                "text": "No escalation path"
+              },
+              "fullDescription": {
+                "text": "Support lead: No escalation path"
+              },
+              "help": {
+                "text": "Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage."
+              },
+              "properties": {
+                "persona": "support-lead",
+                "tags": [
+                  "support"
+                ]
+              }
+            },
+            {
+              "id": "sup/no-training",
+              "name": "sup-no-training",
+              "shortDescription": {
+                "text": "Support hears about it on launch day"
+              },
+              "fullDescription": {
+                "text": "Support lead: Support hears about it on launch day"
+              },
+              "help": {
+                "text": "Run a support and CS briefing a week before launch with a demo, known issues and the escalation path."
+              },
+              "properties": {
+                "persona": "support-lead",
+                "tags": [
+                  "support"
+                ]
+              }
+            },
+            {
+              "id": "sup/no-failure-states",
+              "name": "sup-no-failure-states",
+              "shortDescription": {
+                "text": "No failure states described"
+              },
+              "fullDescription": {
+                "text": "Support lead: No failure states described"
+              },
+              "help": {
+                "text": "List the top failure modes and the message the customer sees for each, and give support the same list."
+              },
+              "properties": {
+                "persona": "support-lead",
+                "tags": [
+                  "quality"
+                ]
+              }
+            },
+            {
+              "id": "comp/no-competition",
+              "name": "comp-no-competition",
+              "shortDescription": {
+                "text": "Competition ignored"
+              },
+              "fullDescription": {
+                "text": "Competitor PM: Competition ignored"
+              },
+              "help": {
+                "text": "Add a competition section: who already offers this, how they would respond, and what makes yours hard to copy."
+              },
+              "properties": {
+                "persona": "competitor-pm",
+                "tags": [
+                  "market"
+                ]
+              }
+            },
+            {
+              "id": "comp/rented-ai",
+              "name": "comp-rented-ai",
+              "shortDescription": {
+                "text": "AI anyone can rent"
+              },
+              "fullDescription": {
+                "text": "Competitor PM: AI anyone can rent"
+              },
+              "help": {
+                "text": "Say what makes the AI version yours: proprietary data, workflow position or evaluation results that a rival using the same model can't match."
+              },
+              "properties": {
+                "persona": "competitor-pm",
+                "tags": [
+                  "market"
+                ]
+              }
+            },
+            {
+              "id": "comp/first-mover-claim",
+              "name": "comp-first-mover-claim",
+              "shortDescription": {
+                "text": "First-mover claim"
+              },
+              "fullDescription": {
+                "text": "Competitor PM: First-mover claim"
+              },
+              "help": {
+                "text": "Back the claim with a dated competitor scan, or drop it and argue from what is hard to copy instead."
+              },
+              "properties": {
+                "persona": "competitor-pm",
+                "tags": [
+                  "market"
+                ]
+              }
+            },
+            {
+              "id": "comp/no-moat",
+              "name": "comp-no-moat",
+              "shortDescription": {
+                "text": "Nothing hard to copy"
+              },
+              "fullDescription": {
+                "text": "Competitor PM: Nothing hard to copy"
+              },
+              "help": {
+                "text": "Name the advantage that compounds (data, distribution, integrations or switching cost) and how this bet strengthens it."
+              },
+              "properties": {
+                "persona": "competitor-pm",
+                "tags": [
+                  "market"
+                ]
+              }
+            },
+            {
+              "id": "comp/price-war",
+              "name": "comp-price-war",
+              "shortDescription": {
+                "text": "Business case can't survive a price cut"
+              },
+              "fullDescription": {
+                "text": "Competitor PM: Business case can't survive a price cut"
+              },
+              "help": {
+                "text": "Stress-test the business case against a competitor offering this for free, and say what still makes customers pay."
+              },
+              "properties": {
+                "persona": "competitor-pm",
+                "tags": [
+                  "market",
+                  "pricing"
+                ]
+              }
+            },
+            {
+              "id": "comp/no-why-now",
+              "name": "comp-no-why-now",
+              "shortDescription": {
+                "text": "No reason it has to be now"
+              },
+              "fullDescription": {
+                "text": "Competitor PM: No reason it has to be now"
+              },
+              "help": {
+                "text": "Add a “why now” paragraph: what changed in the market, and what it costs to wait two quarters."
+              },
+              "properties": {
+                "persona": "competitor-pm",
+                "tags": [
+                  "market"
+                ]
+              }
+            },
+            {
+              "id": "cust/unvalidated-claim",
+              "name": "cust-unvalidated-claim",
+              "shortDescription": {
+                "text": "Customer claim with no evidence"
+              },
+              "fullDescription": {
+                "text": "Sceptical customer: Customer claim with no evidence"
+              },
+              "help": {
+                "text": "Back each customer claim with evidence (number of interviews, a survey result, a ticket count) or rewrite it as a hypothesis to test."
+              },
+              "properties": {
+                "persona": "customer",
+                "tags": [
+                  "evidence"
+                ]
+              }
+            },
+            {
+              "id": "cust/no-evidence",
+              "name": "cust-no-evidence",
+              "shortDescription": {
+                "text": "No customer evidence at all"
+              },
+              "fullDescription": {
+                "text": "Sceptical customer: No customer evidence at all"
+              },
+              "help": {
+                "text": "Talk to five to eight target customers before building, or run a fake-door test, and add what you learned with counts."
+              },
+              "properties": {
+                "persona": "customer",
+                "tags": [
+                  "evidence"
+                ]
+              }
+            },
+            {
+              "id": "cust/no-problem",
+              "name": "cust-no-problem",
+              "shortDescription": {
+                "text": "Feature without a problem"
+              },
+              "fullDescription": {
+                "text": "Sceptical customer: Feature without a problem"
+              },
+              "help": {
+                "text": "Open with the customer problem in their words: who has it, how often, and what they do today instead."
+              },
+              "properties": {
+                "persona": "customer",
+                "tags": [
+                  "evidence"
+                ]
+              }
+            },
+            {
+              "id": "cust/data-trust",
+              "name": "cust-data-trust",
+              "shortDescription": {
+                "text": "Reads my data without saying how"
+              },
+              "fullDescription": {
+                "text": "Sceptical customer: Reads my data without saying how"
+              },
+              "help": {
+                "text": "Tell customers plainly what is collected, where it goes and how long it is kept, and give them an off switch and a delete button."
+              },
+              "properties": {
+                "persona": "customer",
+                "tags": [
+                  "trust"
+                ]
+              }
+            },
+            {
+              "id": "cust/switching-cost",
+              "name": "cust-switching-cost",
+              "shortDescription": {
+                "text": "Asks customers to change habits"
+              },
+              "fullDescription": {
+                "text": "Sceptical customer: Asks customers to change habits"
+              },
+              "help": {
+                "text": "Design the first-run experience: what the customer gets in five minutes, plus an import or migration path for existing work."
+              },
+              "properties": {
+                "persona": "customer",
+                "tags": [
+                  "adoption"
+                ]
+              }
+            },
+            {
+              "id": "cust/assumed-willingness-to-pay",
+              "name": "cust-assumed-willingness-to-pay",
+              "shortDescription": {
+                "text": "Assumes customers will pay"
+              },
+              "fullDescription": {
+                "text": "Sceptical customer: Assumes customers will pay"
+              },
+              "help": {
+                "text": "Test willingness to pay before building: a pricing page test, a paid pilot or a few letters of intent."
+              },
+              "properties": {
+                "persona": "customer",
+                "tags": [
+                  "pricing",
+                  "evidence"
+                ]
+              }
+            },
+            {
+              "id": "cust/no-segment",
+              "name": "cust-no-segment",
+              "shortDescription": {
+                "text": "No target segment"
+              },
+              "fullDescription": {
+                "text": "Sceptical customer: No target segment"
+              },
+              "help": {
+                "text": "Name the target segment and persona, and how many accounts fit it today."
+              },
+              "properties": {
+                "persona": "customer",
+                "tags": [
+                  "evidence"
+                ]
+              }
+            },
+            {
+              "id": "cust/marketing-adjectives",
+              "name": "cust-marketing-adjectives",
+              "shortDescription": {
+                "text": "Adjectives instead of outcomes"
+              },
+              "fullDescription": {
+                "text": "Sceptical customer: Adjectives instead of outcomes"
+              },
+              "help": {
+                "text": "Replace the adjective with an observable claim you can test (“set up in under two minutes in usability tests”)."
+              },
+              "properties": {
+                "persona": "customer",
+                "tags": [
+                  "evidence"
+                ]
+              }
+            },
+            {
+              "id": "cfo/no-business-case",
+              "name": "cfo-no-business-case",
+              "shortDescription": {
+                "text": "No business case"
+              },
+              "fullDescription": {
+                "text": "CFO: No business case"
+              },
+              "help": {
+                "text": "State the business case: which line it moves (revenue, retention or cost) and by how much, with the assumption behind the number."
+              },
+              "properties": {
+                "persona": "cfo",
+                "tags": [
+                  "business-case"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "cfo/no-success-metric",
+          "level": "warning",
+          "message": {
+            "text": "CFO (high, risk 16): There's no number that tells us in three months whether this worked. If we can't fail it, we can't kill it, and zombie projects are the expensive kind. Fix: Add a success metric with a baseline, a target and a date, plus one guardrail metric that must not get worse."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 4,
+            "risk": 16
+          }
+        },
+        {
+          "ruleId": "cfo/unit-cost",
+          "level": "note",
+          "message": {
+            "text": "CFO (medium, risk 12): “We send the activity to a large language model API and ask it to write a short digest.” That's a cost that grows with every user. What does it cost per active account per month at today's volume, and at ten times that? Fix: Model unit cost: vendor or infrastructure cost per active user per month, at today's volume and at 10x, against what that user pays."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "cfo/vague-metric",
+          "level": "note",
+          "message": {
+            "text": "CFO (medium, risk 12): “Increase engagement with Taskline across all teams.” By how much? Without a baseline and a target, any result can be called a win, and nobody can ever call this a loss. Fix: Rewrite it as a target: metric, baseline, target and date (“D30 retention from 22% to 25% by the end of Q2”)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "cfo/vague-metric",
+          "level": "note",
+          "message": {
+            "text": "CFO (medium, risk 12): “Improve team satisfaction and drive retention.” By how much? Without a baseline and a target, any result can be called a win, and nobody can ever call this a loss. Fix: Rewrite it as a target: metric, baseline, target and date (“D30 retention from 22% to 25% by the end of Q2”)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "cfo/no-opportunity-cost",
+          "level": "note",
+          "message": {
+            "text": "CFO (medium, risk 9): What are we not doing to fund this? Every bet takes people off something else, and this proposal doesn't say what. Fix: Name what gets deprioritised or delayed to staff this, and why this bet beats it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "cfo/no-payback",
+          "level": "note",
+          "message": {
+            "text": "CFO (medium, risk 9): You priced the spend but not the return. When does this pay for itself, and what happens to the plan if it takes twice as long? Fix: Add a payback estimate: expected return per month against total cost, and the month it breaks even."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "eng/no-rollback",
+          "level": "error",
+          "message": {
+            "text": "Staff engineer (critical, risk 25): If this goes wrong on launch day, how do we turn it off? I see no flag, no staged rollout and no rollback plan. That's the difference between a bad hour and a bad quarter. Fix: Ship behind a feature flag with a kill switch, roll out in stages (5%, 25%, 100%) and write the rollback steps down before launch."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 5,
+            "likelihood": 5,
+            "risk": 25
+          }
+        },
+        {
+          "ruleId": "eng/data-handling",
+          "level": "warning",
+          "message": {
+            "text": "Staff engineer (high, risk 15): This handles customer data, and the proposal never mentions privacy or security. One leak or one bad press cycle costs more than the feature will ever earn. Fix: Book a security and privacy review: what data is stored, where, for how long, who can see it and how consent works. Sign a DPA with any vendor that sees customer data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 5,
+            "likelihood": 3,
+            "risk": 15
+          }
+        },
+        {
+          "ruleId": "eng/no-load-plan",
+          "level": "note",
+          "message": {
+            "text": "Staff engineer (medium, risk 12): This touches every user, but nothing says what happens under load. What's the latency budget, and what breaks first at ten times today's traffic? Fix: Set a latency and capacity budget, load-test at 10x current peak before launch, and add rate limits and alerts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "eng/effort-adjectives",
+          "level": "note",
+          "message": {
+            "text": "Staff engineer (medium, risk 12): “The summarisation itself is simple: it is just a prompt over the activity feed, so the core build should be quick.” Every incident review I've sat in started with the word “just”. Which part has been spiked, and by whom? Fix: Replace effort adjectives with an estimate from the engineers who will build it, ideally after a one-week spike on the riskiest part."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "eng/optimistic-date",
+          "level": "note",
+          "message": {
+            "text": "Staff engineer (medium, risk 12): “Two engineers will build it in three weeks and we launch to all users by end of January.” Is that date an estimate from the team or a wish? There's no buffer, and the plan doesn't say what gets cut if we're late. Fix: Give the date as a range from the team's estimate, name the buffer, and decide now which scope is cut first if it slips."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "eng/external-dependency",
+          "level": "note",
+          "message": {
+            "text": "Staff engineer (medium, risk 12): “The integration with the notifications platform team depends on their new scheduler, which is scheduled for December.” That's a dependency we don't control. What's the fallback when it's late, down or changes its terms? Fix: List each external dependency with an owner, the date it is confirmed by, and a fallback if it slips or fails."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "eng/no-test-plan",
+          "level": "note",
+          "message": {
+            "text": "Staff engineer (medium, risk 9): How do we know it works before customers find out it doesn't? There's no test or QA plan, not even acceptance criteria. Fix: Add acceptance criteria per user story and say how each will be tested (automated, staging, dogfooding) before rollout."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "sup/big-bang-launch",
+          "level": "warning",
+          "message": {
+            "text": "Support lead (high, risk 16): “The digest is turned on by default for all workspaces so everyone sees the value.” Turning it on for everyone at once means every confused customer arrives on the same morning. We'll drown. Fix: Launch opt-in or to a small cohort first, watch ticket volume for a week, and widen only when it is flat."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 4,
+            "risk": 16
+          }
+        },
+        {
+          "ruleId": "sup/no-ticket-estimate",
+          "level": "warning",
+          "message": {
+            "text": "Support lead (high, risk 16): Nobody asked support. How many new tickets does this create in week one, who answers them, and with what? Fix: Estimate week-one ticket volume (a similar past launch is a fine baseline), staff for it, and agree an escalation path with the support lead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 4,
+            "risk": 16
+          }
+        },
+        {
+          "ruleId": "sup/notification-fatigue",
+          "level": "note",
+          "message": {
+            "text": "Support lead (medium, risk 12): “Every morning, Taskline will send each team an AI-written digest of what changed yesterday: tasks completed, tasks that slipped, and who is blocked.” More notifications means more “how do I turn this off” tickets. Where's the off switch? Fix: Ship a frequency cap, snooze and a one-click opt-out on day one, and track the opt-out rate as a guardrail."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "sup/no-docs",
+          "level": "note",
+          "message": {
+            "text": "Support lead (medium, risk 12): When a customer asks how this works, what do we link them to? No help article, no macros, no release note. Fix: Write the help article, two or three support macros and the release note before launch, not after the first ticket."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "sup/no-runbook",
+          "level": "note",
+          "message": {
+            "text": "Support lead (medium, risk 9): When this breaks for a paying customer, what's the escalation path? There's no runbook and no on-call. Fix: Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "sup/no-training",
+          "level": "note",
+          "message": {
+            "text": "Support lead (medium, risk 9): This changes how customers work, and my team hears about it on launch day. Who trains support and CS, and when? Fix: Run a support and CS briefing a week before launch with a demo, known issues and the escalation path."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "sup/no-failure-states",
+          "level": "note",
+          "message": {
+            "text": "Support lead (medium, risk 8): What does the customer see when it fails? No error states or edge cases are described, so support will be the first to discover them. Fix: List the top failure modes and the message the customer sees for each, and give support the same list."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 2,
+            "likelihood": 4,
+            "risk": 8
+          }
+        },
+        {
+          "ruleId": "comp/no-competition",
+          "level": "note",
+          "message": {
+            "text": "Competitor PM (medium, risk 12): You wrote this as if you're the only one shipping. I'd ship the same thing within a quarter of your launch, and nothing here says why customers would stay with you. Fix: Add a competition section: who already offers this, how they would respond, and what makes yours hard to copy."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "comp/rented-ai",
+          "level": "note",
+          "message": {
+            "text": "Competitor PM (medium, risk 12): “Every morning, Taskline will send each team an AI-written digest of what changed yesterday: tasks completed, tasks that slipped, and who is blocked.” Every competitor has an AI roadmap with the same models behind it. What do you have that they can't rent by the token? Fix: Say what makes the AI version yours: proprietary data, workflow position or evaluation results that a rival using the same model can't match."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "comp/first-mover-claim",
+          "level": "note",
+          "message": {
+            "text": "Competitor PM (medium, risk 12): “No one else offers an AI digest built into the task list, so we will be first to market.” My team would love to prove that wrong. Being first is a head start of a few months, not a moat. Fix: Back the claim with a dated competitor scan, or drop it and argue from what is hard to copy instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "comp/no-moat",
+          "level": "note",
+          "message": {
+            "text": "Competitor PM (medium, risk 9): What stops me copying this? If it's a feature, I can clone it. If it's your data or your distribution, say so. Fix: Name the advantage that compounds (data, distribution, integrations or switching cost) and how this bet strengthens it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "comp/price-war",
+          "level": "note",
+          "message": {
+            "text": "Competitor PM (medium, risk 9): Your price is a number I can beat on Monday. What happens to the business case if I bundle this for free? Fix: Stress-test the business case against a competitor offering this for free, and say what still makes customers pay."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "comp/no-why-now",
+          "level": "note",
+          "message": {
+            "text": "Competitor PM (low, risk 6): Why now? If the window is real, say what closes it. If it isn't, this can wait for a better-evidenced quarter. Fix: Add a “why now” paragraph: what changed in the market, and what it costs to wait two quarters."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 2,
+            "likelihood": 3,
+            "risk": 6
+          }
+        },
+        {
+          "ruleId": "cust/unvalidated-claim",
+          "level": "warning",
+          "message": {
+            "text": "Sceptical customer (high, risk 16): “Managers hate running standups and teams want fewer meetings.” Did you ask us, or is this what you hope we think? I see no interview count, survey or ticket data behind it. Fix: Back each customer claim with evidence (number of interviews, a survey result, a ticket count) or rewrite it as a hypothesis to test."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 4,
+            "risk": 16
+          }
+        },
+        {
+          "ruleId": "cust/unvalidated-claim",
+          "level": "warning",
+          "message": {
+            "text": "Sceptical customer (high, risk 16): “Remote teams are desperate for async rituals, and users will love getting their morning summary in one place.” Did you ask us, or is this what you hope we think? I see no interview count, survey or ticket data behind it. Fix: Back each customer claim with evidence (number of interviews, a survey result, a ticket count) or rewrite it as a hypothesis to test."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 4,
+            "risk": 16
+          }
+        },
+        {
+          "ruleId": "cust/no-evidence",
+          "level": "warning",
+          "message": {
+            "text": "Sceptical customer (high, risk 15): There's no evidence in here that I have this problem. No interviews, no tickets, no usage data. You're asking me to change how I work on a hunch. Fix: Talk to five to eight target customers before building, or run a fake-door test, and add what you learned with counts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 5,
+            "likelihood": 3,
+            "risk": 15
+          }
+        },
+        {
+          "ruleId": "cust/no-problem",
+          "level": "note",
+          "message": {
+            "text": "Sceptical customer (medium, risk 12): I read the whole thing and still don't know what problem of mine this solves. You describe the feature, not my day. Fix: Open with the customer problem in their words: who has it, how often, and what they do today instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "cust/data-trust",
+          "level": "note",
+          "message": {
+            "text": "Sceptical customer (medium, risk 12): You want to read my data. Who else sees it, is it used for training, and how do I switch it off? Until you answer that, I'm not turning it on. Fix: Tell customers plainly what is collected, where it goes and how long it is kept, and give them an off switch and a delete button."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "cust/switching-cost",
+          "level": "note",
+          "message": {
+            "text": "Sceptical customer (medium, risk 12): You're asking me to change how I work. What's in it for me in the first five minutes, and who helps me move my stuff? Fix: Design the first-run experience: what the customer gets in five minutes, plus an import or migration path for existing work."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "cust/assumed-willingness-to-pay",
+          "level": "note",
+          "message": {
+            "text": "Sceptical customer (medium, risk 12): You're assuming I'll pay for this. Did anyone actually say they would, with money rather than a nod? Fix: Test willingness to pay before building: a pricing page test, a paid pilot or a few letters of intent."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "cust/no-segment",
+          "level": "note",
+          "message": {
+            "text": "Sceptical customer (medium, risk 9): Who exactly is this for? “Users” is everyone, so it's no one. If I'm not in the target segment, tell me now. Fix: Name the target segment and persona, and how many accounts fit it today."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "cust/marketing-adjectives",
+          "level": "note",
+          "message": {
+            "text": "Sceptical customer (medium, risk 8): “This is a game-changer for remote teams and a seamless way to keep everyone aligned.” Every product says that. Show me one customer who'd say it unprompted. Fix: Replace the adjective with an observable claim you can test (“set up in under two minutes in usability tests”)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-standup-digest.md"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 2,
+            "likelihood": 4,
+            "risk": 8
+          }
+        },
+        {
+          "ruleId": "cfo/no-business-case",
+          "level": "note",
+          "message": {
+            "text": "CFO (medium, risk 12): Nothing here says how this makes or saves money. Is it a paid tier, a retention play, a cost cut? Pick one and put a number on it. Fix: State the business case: which line it moves (revenue, retention or cost) and by how much, with the assumption behind the number."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "cfo/no-opportunity-cost",
+          "level": "note",
+          "message": {
+            "text": "CFO (medium, risk 9): What are we not doing to fund this? Every bet takes people off something else, and this proposal doesn't say what. Fix: Name what gets deprioritised or delayed to staff this, and why this bet beats it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "eng/no-load-plan",
+          "level": "note",
+          "message": {
+            "text": "Staff engineer (medium, risk 12): This touches every user, but nothing says what happens under load. What's the latency budget, and what breaks first at ten times today's traffic? Fix: Set a latency and capacity budget, load-test at 10x current peak before launch, and add rate limits and alerts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "eng/external-dependency",
+          "level": "note",
+          "message": {
+            "text": "Staff engineer (medium, risk 12): “The sync engine depends on the new storage layer from the platform team.” That's a dependency we don't control. What's the fallback when it's late, down or changes its terms? Fix: List each external dependency with an owner, the date it is confirmed by, and a fallback if it slips or fails."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "sup/no-ticket-estimate",
+          "level": "warning",
+          "message": {
+            "text": "Support lead (high, risk 16): Nobody asked support. How many new tickets does this create in week one, who answers them, and with what? Fix: Estimate week-one ticket volume (a similar past launch is a fine baseline), staff for it, and agree an escalation path with the support lead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 4,
+            "risk": 16
+          }
+        },
+        {
+          "ruleId": "sup/no-docs",
+          "level": "note",
+          "message": {
+            "text": "Support lead (medium, risk 12): When a customer asks how this works, what do we link them to? No help article, no macros, no release note. Fix: Write the help article, two or three support macros and the release note before launch, not after the first ticket."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 4,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "sup/no-runbook",
+          "level": "note",
+          "message": {
+            "text": "Support lead (medium, risk 9): When this breaks for a paying customer, what's the escalation path? There's no runbook and no on-call. Fix: Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "sup/no-training",
+          "level": "note",
+          "message": {
+            "text": "Support lead (medium, risk 9): This changes how customers work, and my team hears about it on launch day. Who trains support and CS, and when? Fix: Run a support and CS briefing a week before launch with a demo, known issues and the escalation path."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "comp/no-competition",
+          "level": "note",
+          "message": {
+            "text": "Competitor PM (medium, risk 12): You wrote this as if you're the only one shipping. I'd ship the same thing within a quarter of your launch, and nothing here says why customers would stay with you. Fix: Add a competition section: who already offers this, how they would respond, and what makes yours hard to copy."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 4,
+            "likelihood": 3,
+            "risk": 12
+          }
+        },
+        {
+          "ruleId": "comp/no-moat",
+          "level": "note",
+          "message": {
+            "text": "Competitor PM (medium, risk 9): What stops me copying this? If it's a feature, I can clone it. If it's your data or your distribution, say so. Fix: Name the advantage that compounds (data, distribution, integrations or switching cost) and how this bet strengthens it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        },
+        {
+          "ruleId": "comp/no-why-now",
+          "level": "note",
+          "message": {
+            "text": "Competitor PM (low, risk 6): Why now? If the window is real, say what closes it. If it isn't, this can wait for a better-evidenced quarter. Fix: Add a “why now” paragraph: what changed in the market, and what it costs to wait two quarters."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "offline-mode.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 2,
+            "likelihood": 3,
+            "risk": 6
+          }
+        },
+        {
+          "ruleId": "sup/no-runbook",
+          "level": "note",
+          "message": {
+            "text": "Support lead (medium, risk 9): When this breaks for a paying customer, what's the escalation path? There's no runbook and no on-call. Fix: Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bulk-edit.md"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": 3,
+            "likelihood": 3,
+            "risk": 9
+          }
+        }
+      ]
+    }
+  ]
+}

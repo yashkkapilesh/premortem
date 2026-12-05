@@ -1,0 +1,482 @@
+{
+  "tool": "premortem",
+  "version": "0.1.0",
+  "document": {
+    "path": "offline-mode.md",
+    "title": "Proposal: Offline mode for the mobile app",
+    "file_number": "08C6 23B1"
+  },
+  "finding": "Proceed only after 4 fixes",
+  "context": "Survival odds 54%. The most likely cause of failure: no support load estimate, raised by the support lead (line 30).",
+  "verdict": {
+    "code": "mitigate",
+    "label": "Proceed with mitigations",
+    "stamp": "PROCEED WITH MITIGATIONS",
+    "survival": 54.5,
+    "reasons": [
+      "Survival odds 54.5% are below 70%."
+    ],
+    "fixes_to_proceed": 4
+  },
+  "cause_of_failure": "O5",
+  "counts": {
+    "objections": 11,
+    "critical": 0,
+    "high": 1,
+    "medium": 9,
+    "low": 1,
+    "unsupported_claims": 0,
+    "probes_checked": 40
+  },
+  "seats": [
+    {
+      "persona": "cfo",
+      "name": "CFO",
+      "vote": "mitigate",
+      "vote_words": "fix first",
+      "survival": 89.8,
+      "worst_risk": 12,
+      "objections": [
+        "O1",
+        "O2"
+      ],
+      "argument": "I would back it once my objections are answered. My main worry: Nothing here says how this makes or saves money. Is it a paid tier, a retention play, a cost cut? Pick one and put a number on it. Plus 1 more objection."
+    },
+    {
+      "persona": "staff-engineer",
+      "name": "Staff engineer",
+      "vote": "mitigate",
+      "vote_words": "fix first",
+      "survival": 88.4,
+      "worst_risk": 12,
+      "objections": [
+        "O3",
+        "O4"
+      ],
+      "argument": "I would back it once my objections are answered. My main worry: This touches every user, but nothing says what happens under load. What's the latency budget, and what breaks first at ten times today's traffic? Plus 1 more objection."
+    },
+    {
+      "persona": "support-lead",
+      "name": "Support lead",
+      "vote": "mitigate",
+      "vote_words": "fix first",
+      "survival": 78.9,
+      "worst_risk": 16,
+      "objections": [
+        "O5",
+        "O6",
+        "O7",
+        "O8"
+      ],
+      "argument": "I would back it once my objections are answered. My main worry: Nobody asked support. How many new tickets does this create in week one, who answers them, and with what? Plus 3 more objections."
+    },
+    {
+      "persona": "competitor-pm",
+      "name": "Competitor PM",
+      "vote": "mitigate",
+      "vote_words": "fix first",
+      "survival": 87.1,
+      "worst_risk": 12,
+      "objections": [
+        "O9",
+        "O10",
+        "O11"
+      ],
+      "argument": "I would back it once my objections are answered. My main worry: You wrote this as if you're the only one shipping. I'd ship the same thing within a quarter of your launch, and nothing here says why customers would stay with you. Plus 2 more objections."
+    },
+    {
+      "persona": "customer",
+      "name": "Sceptical customer",
+      "vote": "proceed",
+      "vote_words": "back it",
+      "survival": 100.0,
+      "worst_risk": 0,
+      "objections": [],
+      "argument": "None of my probes fired. I can back this as written."
+    }
+  ],
+  "objections": [
+    {
+      "id": "O1",
+      "persona": "cfo",
+      "probe": "cfo/no-business-case",
+      "title": "No business case",
+      "line": 1,
+      "quote": "Proposal: Offline mode for the mobile app",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "Nothing here says how this makes or saves money. Is it a paid tier, a retention play, a cost cut? Pick one and put a number on it.",
+      "mitigation": "State the business case: which line it moves (revenue, retention or cost) and by how much, with the assumption behind the number.",
+      "tags": [
+        "business-case"
+      ]
+    },
+    {
+      "id": "O2",
+      "persona": "cfo",
+      "probe": "cfo/no-opportunity-cost",
+      "title": "No opportunity cost",
+      "line": 1,
+      "quote": "Proposal: Offline mode for the mobile app",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "What are we not doing to fund this? Every bet takes people off something else, and this proposal doesn't say what.",
+      "mitigation": "Name what gets deprioritised or delayed to staff this, and why this bet beats it.",
+      "tags": [
+        "cost"
+      ]
+    },
+    {
+      "id": "O3",
+      "persona": "staff-engineer",
+      "probe": "eng/no-load-plan",
+      "title": "No plan for load",
+      "line": 18,
+      "quote": "Solution",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "This touches every user, but nothing says what happens under load. What's the latency budget, and what breaks first at ten times today's traffic?",
+      "mitigation": "Set a latency and capacity budget, load-test at 10x current peak before launch, and add rate limits and alerts.",
+      "tags": [
+        "scale"
+      ]
+    },
+    {
+      "id": "O4",
+      "persona": "staff-engineer",
+      "probe": "eng/external-dependency",
+      "title": "Uncontrolled dependency",
+      "line": 34,
+      "quote": "The sync engine depends on the new storage layer from the platform team.",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "present",
+      "unsupported_claim": false,
+      "objection": "“The sync engine depends on the new storage layer from the platform team.” That's a dependency we don't control. What's the fallback when it's late, down or changes its terms?",
+      "mitigation": "List each external dependency with an owner, the date it is confirmed by, and a fallback if it slips or fails.",
+      "tags": [
+        "dependency"
+      ]
+    },
+    {
+      "id": "O5",
+      "persona": "support-lead",
+      "probe": "sup/no-ticket-estimate",
+      "title": "No support load estimate",
+      "line": 30,
+      "quote": "Plan",
+      "severity": 4,
+      "likelihood": 4,
+      "risk": 16,
+      "level": "high",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "Nobody asked support. How many new tickets does this create in week one, who answers them, and with what?",
+      "mitigation": "Estimate week-one ticket volume (a similar past launch is a fine baseline), staff for it, and agree an escalation path with the support lead.",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "O6",
+      "persona": "support-lead",
+      "probe": "sup/no-docs",
+      "title": "No help docs or macros",
+      "line": 30,
+      "quote": "Plan",
+      "severity": 3,
+      "likelihood": 4,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "When a customer asks how this works, what do we link them to? No help article, no macros, no release note.",
+      "mitigation": "Write the help article, two or three support macros and the release note before launch, not after the first ticket.",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "O7",
+      "persona": "support-lead",
+      "probe": "sup/no-runbook",
+      "title": "No escalation path",
+      "line": 30,
+      "quote": "Plan",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "When this breaks for a paying customer, what's the escalation path? There's no runbook and no on-call.",
+      "mitigation": "Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage.",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "O8",
+      "persona": "support-lead",
+      "probe": "sup/no-training",
+      "title": "Support hears about it on launch day",
+      "line": 30,
+      "quote": "Plan",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "This changes how customers work, and my team hears about it on launch day. Who trains support and CS, and when?",
+      "mitigation": "Run a support and CS briefing a week before launch with a demo, known issues and the escalation path.",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "O9",
+      "persona": "competitor-pm",
+      "probe": "comp/no-competition",
+      "title": "Competition ignored",
+      "line": 1,
+      "quote": "Proposal: Offline mode for the mobile app",
+      "severity": 4,
+      "likelihood": 3,
+      "risk": 12,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "You wrote this as if you're the only one shipping. I'd ship the same thing within a quarter of your launch, and nothing here says why customers would stay with you.",
+      "mitigation": "Add a competition section: who already offers this, how they would respond, and what makes yours hard to copy.",
+      "tags": [
+        "market"
+      ]
+    },
+    {
+      "id": "O10",
+      "persona": "competitor-pm",
+      "probe": "comp/no-moat",
+      "title": "Nothing hard to copy",
+      "line": 1,
+      "quote": "Proposal: Offline mode for the mobile app",
+      "severity": 3,
+      "likelihood": 3,
+      "risk": 9,
+      "level": "medium",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "What stops me copying this? If it's a feature, I can clone it. If it's your data or your distribution, say so.",
+      "mitigation": "Name the advantage that compounds (data, distribution, integrations or switching cost) and how this bet strengthens it.",
+      "tags": [
+        "market"
+      ]
+    },
+    {
+      "id": "O11",
+      "persona": "competitor-pm",
+      "probe": "comp/no-why-now",
+      "title": "No reason it has to be now",
+      "line": 1,
+      "quote": "Proposal: Offline mode for the mobile app",
+      "severity": 2,
+      "likelihood": 3,
+      "risk": 6,
+      "level": "low",
+      "kind": "absent",
+      "unsupported_claim": false,
+      "objection": "Why now? If the window is real, say what closes it. If it isn't, this can wait for a better-evidenced quarter.",
+      "mitigation": "Add a “why now” paragraph: what changed in the market, and what it costs to wait two quarters.",
+      "tags": [
+        "market"
+      ]
+    }
+  ],
+  "mitigations": [
+    {
+      "rank": 1,
+      "probe": "sup/no-ticket-estimate",
+      "persona": "support-lead",
+      "objections": [
+        "O5"
+      ],
+      "lines": [
+        30
+      ],
+      "title": "No support load estimate",
+      "action": "Estimate week-one ticket volume (a similar past launch is a fine baseline), staff for it, and agree an escalation path with the support lead.",
+      "worst_risk": 16,
+      "survival_after": 59.2
+    },
+    {
+      "rank": 2,
+      "probe": "cfo/no-business-case",
+      "persona": "cfo",
+      "objections": [
+        "O1"
+      ],
+      "lines": [
+        1
+      ],
+      "title": "No business case",
+      "action": "State the business case: which line it moves (revenue, retention or cost) and by how much, with the assumption behind the number.",
+      "worst_risk": 12,
+      "survival_after": 63.0
+    },
+    {
+      "rank": 3,
+      "probe": "comp/no-competition",
+      "persona": "competitor-pm",
+      "objections": [
+        "O9"
+      ],
+      "lines": [
+        1
+      ],
+      "title": "Competition ignored",
+      "action": "Add a competition section: who already offers this, how they would respond, and what makes yours hard to copy.",
+      "worst_risk": 12,
+      "survival_after": 67.0
+    },
+    {
+      "rank": 4,
+      "probe": "eng/no-load-plan",
+      "persona": "staff-engineer",
+      "objections": [
+        "O3"
+      ],
+      "lines": [
+        18
+      ],
+      "title": "No plan for load",
+      "action": "Set a latency and capacity budget, load-test at 10x current peak before launch, and add rate limits and alerts.",
+      "worst_risk": 12,
+      "survival_after": 71.3
+    },
+    {
+      "rank": 5,
+      "probe": "sup/no-docs",
+      "persona": "support-lead",
+      "objections": [
+        "O6"
+      ],
+      "lines": [
+        30
+      ],
+      "title": "No help docs or macros",
+      "action": "Write the help article, two or three support macros and the release note before launch, not after the first ticket.",
+      "worst_risk": 12,
+      "survival_after": 75.8
+    },
+    {
+      "rank": 6,
+      "probe": "eng/external-dependency",
+      "persona": "staff-engineer",
+      "objections": [
+        "O4"
+      ],
+      "lines": [
+        34
+      ],
+      "title": "Uncontrolled dependency",
+      "action": "List each external dependency with an owner, the date it is confirmed by, and a fallback if it slips or fails.",
+      "worst_risk": 12,
+      "survival_after": 80.7
+    },
+    {
+      "rank": 7,
+      "probe": "cfo/no-opportunity-cost",
+      "persona": "cfo",
+      "objections": [
+        "O2"
+      ],
+      "lines": [
+        1
+      ],
+      "title": "No opportunity cost",
+      "action": "Name what gets deprioritised or delayed to staff this, and why this bet beats it.",
+      "worst_risk": 9,
+      "survival_after": 84.5
+    },
+    {
+      "rank": 8,
+      "probe": "comp/no-moat",
+      "persona": "competitor-pm",
+      "objections": [
+        "O10"
+      ],
+      "lines": [
+        1
+      ],
+      "title": "Nothing hard to copy",
+      "action": "Name the advantage that compounds (data, distribution, integrations or switching cost) and how this bet strengthens it.",
+      "worst_risk": 9,
+      "survival_after": 88.5
+    },
+    {
+      "rank": 9,
+      "probe": "sup/no-runbook",
+      "persona": "support-lead",
+      "objections": [
+        "O7"
+      ],
+      "lines": [
+        30
+      ],
+      "title": "No escalation path",
+      "action": "Write a one-page runbook: symptoms, how to check, who to page, and the customer message for an outage.",
+      "worst_risk": 9,
+      "survival_after": 92.6
+    },
+    {
+      "rank": 10,
+      "probe": "sup/no-training",
+      "persona": "support-lead",
+      "objections": [
+        "O8"
+      ],
+      "lines": [
+        30
+      ],
+      "title": "Support hears about it on launch day",
+      "action": "Run a support and CS briefing a week before launch with a demo, known issues and the escalation path.",
+      "worst_risk": 9,
+      "survival_after": 97.0
+    },
+    {
+      "rank": 11,
+      "probe": "comp/no-why-now",
+      "persona": "competitor-pm",
+      "objections": [
+        "O11"
+      ],
+      "lines": [
+        1
+      ],
+      "title": "No reason it has to be now",
+      "action": "Add a “why now” paragraph: what changed in the market, and what it costs to wait two quarters.",
+      "worst_risk": 6,
+      "survival_after": 100.0
+    }
+  ],
+  "settings": {
+    "kill_under": 35.0,
+    "proceed_at": 70.0,
+    "kill_votes": 3
+  },
+  "badge": "![premortem: proceed with mitigations, 54% survival](https://img.shields.io/badge/premortem-proceed%20with%20mitigations%2C%2054%25%20survival-orange)"
+}

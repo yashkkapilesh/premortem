@@ -1,0 +1,41 @@
+name: New probe
+description: Propose a question one of the five seats should ask every proposal
+labels: ["probe"]
+body:
+  - type: dropdown
+    id: seat
+    attributes:
+      label: Seat
+      options:
+        - CFO
+        - Staff engineer
+        - Support lead
+        - Competitor PM
+        - Sceptical customer
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - absent (fires when something is missing)
+        - present (fires on a risky sentence)
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example proposal text
+      description: At least one snippet that SHOULD trigger the probe and one that should NOT.
+    validations:
+      required: true
+  - type: textarea
+    id: objection
+    attributes:
+      label: Objection and fix, in the seat's voice
+      description: About the proposal, never the author.
+  - type: input
+    id: levels
+    attributes:
+      label: Suggested severity and likelihood (1 to 5)

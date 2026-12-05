@@ -1,0 +1,34 @@
+# Copy to .github/workflows/premortem.yml in a repo that keeps proposals in docs/bets/.
+# Fails the check when any proposal changed in the PR is stamped KILL, and puts the kill
+# memo in the job summary. No secrets needed: premortem runs locally on the runner.
+name: Pre-mortem
+on:
+  pull_request:
+    paths: ["docs/bets/**/*.md"]
+permissions:
+  contents: read
+jobs:
+  premortem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install premortem
+        run: python -m pip install premortem-panel
+      - name: Run the panel on changed proposals
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git diff --name-only --diff-filter=AM "origin/${BASE_REF}...HEAD" -- 'docs/bets/*.md' > changed.txt
+          if [ ! -s changed.txt ]; then echo "No proposals changed."; exit 0; fi
+          status=0
+          while IFS= read -r f; do
+            premortem "$f" -f md >> "$GITHUB_STEP_SUMMARY" || true
+            premortem "$f" --out-dir premortem-report -q --fail-on kill || status=1
+          done < changed.txt
+          exit "$status"

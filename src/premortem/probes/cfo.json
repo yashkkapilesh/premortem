@@ -1,0 +1,174 @@
+{
+  "persona": "cfo",
+  "probes": [
+    {
+      "id": "cfo/no-cost-estimate",
+      "title": "No cost estimate",
+      "kind": "absent",
+      "patterns": [
+        "[$€£]\\s?\\d",
+        "\\bcosts?\\b|\\bcosting\\b|\\bbudget",
+        "\\bspend\\b",
+        "engineer[- ]?(weeks|months)|person[- ]?(weeks|months)|\\bFTEs?\\b|headcount",
+        "\\b(\\d+|one|two|three|four|five|six|eight|ten)\\s+(\\w+\\s+)?(engineers|developers|designers|people)\\b.{0,40}\\b(weeks?|months?|sprints?)\\b"
+      ],
+      "anchor": [
+        "solution|proposal|approach|scope|plan|what we('| a)re building"
+      ],
+      "severity": 4,
+      "likelihood": 4,
+      "tags": [
+        "cost"
+      ],
+      "objection": "I can't find a number for what this costs. Engineering time, vendor fees, infrastructure: none of it is priced, so I can't weigh it against anything else on the roadmap.",
+      "mitigation": "Add a cost line: team size and weeks, plus any vendor or infrastructure spend per month.",
+      "persona": "cfo"
+    },
+    {
+      "id": "cfo/no-business-case",
+      "title": "No business case",
+      "kind": "absent",
+      "patterns": [
+        "pricing|\\bprices?d?\\b|revenue|\\bARR\\b|\\bMRR\\b|upsell|monetiz|paid (plan|tier)",
+        "conversion to paid|willingness to pay|\\bARPU\\b|\\bmargin|\\bLTV\\b|\\bchurn",
+        "retention.{0,40}(worth|\\$|revenue)|cost sav|saves? .{0,30}(hours|\\$|money)"
+      ],
+      "anchor": [
+        "goal|impact|why|business|opportunity|summary"
+      ],
+      "severity": 4,
+      "likelihood": 3,
+      "tags": [
+        "business-case"
+      ],
+      "objection": "Nothing here says how this makes or saves money. Is it a paid tier, a retention play, a cost cut? Pick one and put a number on it.",
+      "mitigation": "State the business case: which line it moves (revenue, retention or cost) and by how much, with the assumption behind the number.",
+      "persona": "cfo"
+    },
+    {
+      "id": "cfo/vague-metric",
+      "title": "Vague metric",
+      "kind": "present",
+      "patterns": [
+        "\\b(improve|increase|boost|drive|grow|enhance|raise|lift|better|maximi[sz]e)\\w*\\s+(\\w+\\s+){0,3}(engagement|satisfaction|retention|experience|adoption|growth|productivity|efficiency|delight|loyalty|usage|activation|conversion|stickiness)\\b"
+      ],
+      "unless": [
+        "\\d",
+        "\\bbaseline\\b",
+        "\\btarget\\b"
+      ],
+      "severity": 3,
+      "likelihood": 4,
+      "max_hits": 2,
+      "tags": [
+        "metrics"
+      ],
+      "objection": "“{quote}” By how much? Without a baseline and a target, any result can be called a win, and nobody can ever call this a loss.",
+      "mitigation": "Rewrite it as a target: metric, baseline, target and date (“D30 retention from 22% to 25% by the end of Q2”).",
+      "persona": "cfo"
+    },
+    {
+      "id": "cfo/no-success-metric",
+      "title": "No success metric with a number",
+      "kind": "absent",
+      "patterns": [
+        "\\d"
+      ],
+      "in_section": "metric|success|goal|kpi|measur|outcome|objective|target",
+      "anchor": [
+        "metric|success|goal|kpi|measur|outcome"
+      ],
+      "severity": 4,
+      "likelihood": 4,
+      "tags": [
+        "metrics"
+      ],
+      "objection": "There's no number that tells us in three months whether this worked. If we can't fail it, we can't kill it, and zombie projects are the expensive kind.",
+      "mitigation": "Add a success metric with a baseline, a target and a date, plus one guardrail metric that must not get worse.",
+      "persona": "cfo"
+    },
+    {
+      "id": "cfo/no-payback",
+      "title": "Spend without a return",
+      "kind": "absent",
+      "when_doc": [
+        "[$€£]\\s?\\d|\\bcosts?\\b|\\bbudget|engineer[- ]?weeks|\\bFTEs?\\b"
+      ],
+      "patterns": [
+        "payback|\\bROI\\b|break[- ]?even|return on|pays? for itself|net (new )?revenue",
+        "worth .{0,20}because|\\bLTV\\b"
+      ],
+      "anchor": [
+        "cost|budget|resourc|investment|business"
+      ],
+      "severity": 3,
+      "likelihood": 3,
+      "tags": [
+        "cost"
+      ],
+      "objection": "You priced the spend but not the return. When does this pay for itself, and what happens to the plan if it takes twice as long?",
+      "mitigation": "Add a payback estimate: expected return per month against total cost, and the month it breaks even.",
+      "persona": "cfo"
+    },
+    {
+      "id": "cfo/no-opportunity-cost",
+      "title": "No opportunity cost",
+      "kind": "absent",
+      "patterns": [
+        "instead of|trade[- ]?offs?|opportunity cost|deprioriti|\\bnot (doing|building)\\b",
+        "non[- ]goals?|out of scope|\\bdefer|\\bpause\\b|alternatives? considered"
+      ],
+      "severity": 3,
+      "likelihood": 3,
+      "tags": [
+        "cost"
+      ],
+      "objection": "What are we not doing to fund this? Every bet takes people off something else, and this proposal doesn't say what.",
+      "mitigation": "Name what gets deprioritised or delayed to staff this, and why this bet beats it.",
+      "persona": "cfo"
+    },
+    {
+      "id": "cfo/hiring-dependency",
+      "title": "Plan depends on new hires",
+      "kind": "present",
+      "patterns": [
+        "\\b(hire|hiring|new hires?|contractors?|an agency|additional (engineers|headcount|people|designers))\\b"
+      ],
+      "unless": [
+        "\\bno (new )?hir",
+        "without hiring"
+      ],
+      "severity": 3,
+      "likelihood": 3,
+      "max_hits": 1,
+      "tags": [
+        "cost",
+        "timeline"
+      ],
+      "objection": "“{quote}” Hiring takes a quarter before anyone ships anything. Is the timeline built on people we don't have yet?",
+      "mitigation": "Plan the first phase with the current team, and treat new hires as upside, not a dependency.",
+      "persona": "cfo"
+    },
+    {
+      "id": "cfo/unit-cost",
+      "title": "Variable cost per user not modelled",
+      "kind": "present",
+      "patterns": [
+        "\\b(LLM|GPT|model API|AI model|language model|OpenAI|Twilio|SMS|per[- ](call|request|message|seat|sms|token)|usage[- ]based|metered)\\b"
+      ],
+      "unless_doc": [
+        "unit (cost|economics)|cost per (active )?(user|account|seat|call|request|message)",
+        "(api|model|vendor|infrastructure|inference) (costs?|spend|bill).{0,40}[$€£]\\s?\\d"
+      ],
+      "severity": 4,
+      "likelihood": 3,
+      "max_hits": 1,
+      "tags": [
+        "cost"
+      ],
+      "objection": "“{quote}” That's a cost that grows with every user. What does it cost per active account per month at today's volume, and at ten times that?",
+      "mitigation": "Model unit cost: vendor or infrastructure cost per active user per month, at today's volume and at 10x, against what that user pays.",
+      "persona": "cfo"
+    }
+  ]
+}
