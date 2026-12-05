@@ -14,6 +14,7 @@ from ..badge import badge_markdown, badge_url
 from ..models import CRITICAL, HIGH, LEVELS, VOTE_WORDS, Report
 from .common import INK, MANILA, MANILA_DEEP, MONO, PAPER, SANS, e, font_face_css
 from .dossier import stamp_svg, vote_mark
+from .presentation import enhance_report
 from .words import (
     causes,
     context,
@@ -27,7 +28,6 @@ from .words import (
     stamp,
     tally,
 )
-from .presentation import enhance_report
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
 REPO = "github.com/yashkkapilesh/premortem"
